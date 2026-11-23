@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>중개보수 계산기</title>
+<meta name="description" content="매매·전세·월세 중개보수(복비) 상한을 공인중개사법 시행규칙 요율로 계산해요.">
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav"><a href="index.html">‹ 계산기 목록</a></nav>
+  <header>
+    <h1>중개보수 계산기</h1>
+    <p>공인중개사에게 내는 복비가 최대 얼마인지 계산해요. 이 금액은 상한이라 더 낮게 협의할 수 있어요.</p>
+  </header>
+
+  <form id="f" class="form-sheet" novalidate>
+    <fieldset>
+      <legend><span class="step">1</span>어떤 거래인가요?</legend>
+      <div class="choices" role="radiogroup" aria-label="거래 종류">
+        <label><input type="radio" name="deal" value="jeonse" checked><strong>전세</strong></label>
+        <label><input type="radio" name="deal" value="wolse"><strong>월세</strong></label>
+        <label><input type="radio" name="deal" value="sale"><strong>매매</strong></label>
+      </div>
+      <label class="field" style="margin-top:1rem">
+        <span class="label-text">집 종류</span>
+        <select name="kind">
+          <option value="house">주택 (아파트·빌라·다가구·단독)</option>
+          <option value="officetel">주거용 오피스텔 (전용 85㎡ 이하, 부엌·화장실·욕실 있음)</option>
+          <option value="other">그 밖 (위 조건이 아닌 오피스텔, 상가, 토지 등)</option>
+        </select>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="step">2</span>금액</legend>
+      <label class="field">
+        <span class="label-text" id="amount-label">전세 보증금</span>
+        <span class="money"><input type="text" inputmode="numeric" name="amount" data-money autocomplete="off" placeholder="0"><span class="unit">만 원</span></span>
+        <span class="readout" data-for="amount"></span>
+      </label>
+      <label class="field" id="rent-field" hidden>
+        <span class="label-text">월세</span>
+        <span class="money"><input type="text" inputmode="numeric" name="rent" data-money autocomplete="off" placeholder="0"><span class="unit">만 원</span></span>
+        <span class="readout" data-for="rent"></span>
+      </label>
+    </fieldset>
+  </form>
+
+  <section class="receipt" id="out" aria-live="polite" hidden>
+    <p class="label">한쪽이 내는 중개보수 상한</p>
+    <p class="big" id="o-big"></p>
+    <p class="sub" id="o-sub"></p>
+    <table><tbody id="o-rows"></tbody></table>
+    <ul class="notes">
+      <li>법이 정한 건 받을 수 있는 최대 금액이에요. 실제 금액은 이 범위 안에서 중개사와 협의해 정해요.</li>
+      <li>집주인과 세입자(또는 파는 사람과 사는 사람)가 각자 이 금액 안에서 따로 내요.</li>
+      <li>요율은 시·도 조례로 정해요. 대부분 시행규칙 상한과 같지만, 지역 조례를 확인해 보세요.</li>
+      <li>부가세는 별도예요. 중개사무소가 일반과세자면 10%를 더 낼 수 있어요.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>근거: 공인중개사법 시행규칙 제20조, 별표 1(주택 중개보수 상한요율, 2021년 10월 19일 시행). 기준일 2026년 11월 20일.</p>
+    <p>입력한 숫자로 한 참고용 계산이에요. 입력한 내용은 저장되지 않아요.</p>
+  </footer>
+</div>
+<script src="common.js"></script>
+<script>
+{
+  const f = document.getElementById("f");
+  bindMoneyInputs(f);
+
+  // 금액은 만 원 단위
+  // 계산 (CALC-START)
+  const HOUSE = {
+    sale: [ // [미만 기준, 요율, 한도액(만 원) 또는 null]
+      [5000, 0.006, 25], [20000, 0.005, 80], [90000, 0.004, null],
+      [120000, 0.005, null], [150000, 0.006, null], [Infinity, 0.007, null],
+    ],
+    lease: [
+      [5000, 0.005, 20], [10000, 0.004, 30], [60000, 0.003, null],
+      [120000, 0.004, null], [150000, 0.005, null], [Infinity, 0.006, null],
+    ],
+  };
+  function brokerFee(deal, kind, amount, rent) {
+    const isSale = deal === "sale";
+    let base = amount, baseNote = isSale ? "매매가" : "전세 보증금";
+    if (deal === "wolse") {
+      base = amount + rent * 100;
+      baseNote = "보증금 + 월세 × 100";
+      if (base < 5000) { base = amount + rent * 70; baseNote = "보증금 + 월세 × 70 (100배가 5천만 원 미만이라)"; }
+    }
+    let rate, cap = null, rateNote;
+    if (kind === "house") {
+      const row = HOUSE[isSale ? "sale" : "lease"].find(r => base < r[0]);
+      rate = row[1]; cap = row[2];
+      rateNote = "주택 상한요율";
+    } else if (kind === "officetel") {
+      rate = isSale ? 0.005 : 0.004;
+      rateNote = "주거용 오피스텔 상한요율";
+    } else {
+      rate = 0.009;
+      rateNote = "주택 외: 0.9% 이내에서 협의";
+    }
+    let fee = base * rate;
+    const capped = cap !== null && fee > cap;
+    if (capped) fee = cap;
+    return { base, baseNote, rate, rateNote, cap, capped, fee };
+  }
+  // (CALC-END)
+  window.__brokerFee = brokerFee;
+
+  function sync() {
+    const deal = f.elements.deal.value;
+    document.getElementById("rent-field").hidden = deal !== "wolse";
+    document.getElementById("amount-label").textContent =
+      deal === "sale" ? "매매가" : deal === "wolse" ? "보증금" : "전세 보증금";
+  }
+
+  function render() {
+    sync();
+    const deal = f.elements.deal.value, kind = f.elements.kind.value;
+    const amount = digits(f.elements.amount), rent = deal === "wolse" ? digits(f.elements.rent) : 0;
+    const out = document.getElementById("out");
+    if (!amount && !rent) { out.hidden = true; return; }
+    const r = brokerFee(deal, kind, amount, rent);
+    const feeWon = Math.floor(r.fee * 10000);
+    document.getElementById("o-big").textContent = "최대 " + wonExact(feeWon);
+    document.getElementById("o-sub").textContent = `부가세 10%를 더하면 최대 ${wonExact(Math.floor(feeWon * 1.1))}이에요.`;
+    const rows = [
+      ["거래금액", r.baseNote, won(r.base)],
+      ["상한요율", r.rateNote, pct(r.rate)],
+      ["한도액", r.cap === null ? "이 구간은 한도액이 없어요" : "요율로 계산해도 이 금액을 넘을 수 없어요", r.cap === null ? "없음" : won(r.cap)],
+      ["계산", r.capped ? "한도액이 적용됐어요" : "거래금액 × 상한요율", wonExact(feeWon)],
+    ];
+    const tb = document.getElementById("o-rows");
+    tb.innerHTML = "";
+    for (const [a, b, c] of rows) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = "<td><span></span><small></small></td><td></td>";
+      tr.querySelector("span").textContent = a;
+      tr.querySelector("small").textContent = b;
+      tr.lastChild.textContent = c;
+      tb.appendChild(tr);
+    }
+    out.hidden = false;
+  }
+  f.addEventListener("input", render);
+  f.addEventListener("change", render);
+  f.addEventListener("submit", (e) => e.preventDefault());
+  render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>계약 일정 계산기</title>
+<meta name="description" content="계약일과 입주일만 넣으면 임대차 신고, 보증보험 가입, 갱신 요구 마감일을 계산해요.">
+<link rel="stylesheet" href="common.css">
+<style>
+  /* 일정표: 날짜를 크게 왼쪽에 걸고, 할 일을 오른쪽에 */
+  .timeline { list-style: none; margin: 1.25rem 0 0; padding: 0; background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; }
+  .timeline li { display: grid; grid-template-columns: 6.6rem minmax(0,1fr); gap: 0.8rem; padding: 0.95rem 1rem; border-top: 1px solid var(--line); }
+  .timeline li:first-child { border-top: 0; }
+  .when { font-variant-numeric: tabular-nums; line-height: 1.25; }
+  .when b { display: block; font-size: 1.15rem; }
+  .when span { display: block; color: var(--ink-soft); font-size: 0.8rem; margin-top: 0.15rem; }
+  .what strong { display: block; line-height: 1.35; }
+  .what p { margin: 0.2rem 0 0; color: var(--ink-soft); font-size: 0.9rem; }
+  .tag { display: inline-block; margin-top: 0.35rem; font-size: 0.78rem; padding: 0.05rem 0.45rem; border: 1px solid currentColor; border-radius: 3px; }
+  .past { opacity: 0.55; }
+  .soon { color: var(--seal-red); }
+  .later { color: var(--ink-soft); }
+  .range b { font-size: 1rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav"><a href="index.html">‹ 계산기 목록</a></nav>
+  <header>
+    <h1>계약 일정 계산기</h1>
+    <p>계약한 날과 입주하는 날만 넣으면, 놓치면 안 되는 마감일을 순서대로 보여 드려요.</p>
+  </header>
+
+  <form id="f" class="form-sheet" novalidate>
+    <fieldset>
+      <legend><span class="step">1</span>날짜</legend>
+      <div class="two">
+        <label class="field">
+          <span class="label-text">계약서 쓴 날</span>
+          <input type="date" name="signed">
+        </label>
+        <label class="field" style="margin-top:0">
+          <span class="label-text">잔금·입주일</span>
+          <input type="date" name="start">
+        </label>
+      </div>
+      <label class="field" style="margin-top:0.9rem">
+        <span class="label-text">계약 기간</span>
+        <select name="term">
+          <option value="24">2년</option>
+          <option value="12">1년</option>
+          <option value="custom">만료일 직접 입력</option>
+        </select>
+      </label>
+      <label class="field" id="end-field" hidden>
+        <span class="label-text">계약 만료일</span>
+        <input type="date" name="end">
+      </label>
+    </fieldset>
+    <fieldset>
+      <legend><span class="step">2</span>금액 (신고 대상 확인용)</legend>
+      <div class="two">
+        <label class="field">
+          <span class="label-text">보증금</span>
+          <span class="money"><input type="text" inputmode="numeric" name="deposit" data-money autocomplete="off" placeholder="0"><span class="unit">만 원</span></span>
+          <span class="readout" data-for="deposit"></span>
+        </label>
+        <label class="field" style="margin-top:0">
+          <span class="label-text">월세</span>
+          <span class="money"><input type="text" inputmode="numeric" name="rent" data-money autocomplete="off" placeholder="0"><span class="unit">만 원</span></span>
+          <span class="readout" data-for="rent"></span>
+        </label>
+      </div>
+    </fieldset>
+  </form>
+
+  <ol class="timeline" id="tl" aria-live="polite" hidden></ol>
+
+  <ul class="notes" id="notes" hidden>
+    <li>보증보험(HUG 전세반환보증) 신청 기한은 잔금일과 전입신고일 중 늦은 날부터 계약 기간의 절반이 지나기 전까지예요. 여기서는 잔금일에 전입신고를 한다고 보고 계산했어요.</li>
+    <li>갱신 요구 기간은 하루 이틀 차이로 다툼이 생길 수 있으니, 여유를 두고 문자나 내용증명처럼 기록이 남는 방법으로 알리세요.</li>
+    <li>임대차 신고 의무는 수도권 전역, 광역시, 세종시, 도의 시 지역에 적용돼요. 계약서를 첨부해 신고하면 확정일자도 함께 받아요.</li>
+  </ul>
+
+  <footer>
+    <p>근거: 주택임대차보호법 제6조·제6조의3, 부동산 거래신고 등에 관한 법률 제6조의2, HUG 전세반환보증 상품 안내. 기준일 2026년 11월 20일.</p>
+    <p>입력한 날짜로 한 참고용 계산이에요. 입력한 내용은 저장되지 않아요.</p>
+  </footer>
+</div>
+<script src="common.js"></script>
+<script>
+{
+  const f = document.getElementById("f");
+  bindMoneyInputs(f);
+
+  // 계산 (CALC-START)
+  function schedule(signed, start, end, deposit, rent) {
+    const items = [];
+    if (signed) {
+      const mustReport = deposit > 6000 || rent > 30;
+      items.push({
+        date: addDays(signed, 30),
+        title: "임대차 신고 마감",
+        desc: mustReport
+          ? "보증금 6천만 원 또는 월세 30만 원을 넘는 계약이라 신고 대상이에요. 계약한 날부터 30일 안에 주민센터나 부동산거래관리시스템에서 신고하세요."
+          : "금액 기준(보증금 6천만 원 초과 또는 월세 30만 원 초과) 아래라 신고 의무는 없어요. 확정일자는 따로 받아 두세요.",
+        tag: mustReport ? "신고 대상" : "신고 의무 없음",
+      });
+    }
+    if (start) {
+      items.push({
+        date: start,
+        title: "잔금 날 할 일",
+        desc: "잔금 보내기 전에 등기부등본을 다시 떼어 새 기록이 없는지 확인하고, 이삿날 바로 전입신고와 확정일자를 받으세요.",
+      });
+    }
+    if (start && end && end > start) {
+      const totalDays = Math.round((end - start) / 86400000) + 1;
+      const deadline = addDays(start, Math.floor(totalDays / 2) - 1);
+      items.push({
+        date: deadline,
+        title: "보증보험 가입 마감",
+        desc: "HUG 전세반환보증은 계약 기간의 절반이 지나기 전에 신청해야 해요. 늦을수록 거절될 일이 생기니 입주하고 바로 신청하는 게 좋아요.",
+      });
+      const from = addMonths(end, -6), to = addMonths(end, -2);
+      items.push({
+        date: from, until: to,
+        title: "갱신 요구·이사 통보 기간",
+        desc: "더 살고 싶으면 이 기간에 갱신을 요구하세요(한 번, 2년, 인상은 5% 이내). 이사할 거라면 이 기간에 알려야 보증금 반환 일정이 깔끔해요. 양쪽 다 아무 말 없으면 같은 조건으로 자동 연장돼요.",
+      });
+      items.push({
+        date: end,
+        title: "계약 만료일",
+        desc: "보증금을 돌려받는 날이에요. 돌려받지 못하면 이사 전에 임차권등기를 신청해야 보호가 이어져요.",
+      });
+    }
+    items.sort((a, b) => a.date - b.date);
+    return items;
+  }
+  // (CALC-END)
+  window.__schedule = schedule;
+
+  function today() { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function shortDate(dt) { return `${dt.getFullYear()}.${dt.getMonth() + 1}.${dt.getDate()}`; }
+  function dday(dt) {
+    const d = Math.round((dt - today()) / 86400000);
+    if (d === 0) return "오늘";
+    return d > 0 ? `D-${d}` : `${-d}일 지남`;
+  }
+
+  function render() {
+    const term = f.elements.term.value;
+    document.getElementById("end-field").hidden = term !== "custom";
+    const signed = parseDate(f.elements.signed.value);
+    const start = parseDate(f.elements.start.value);
+    let end = null;
+    if (term === "custom") end = parseDate(f.elements.end.value);
+    else if (start) end = addDays(addMonths(start, Number(term)), -1);
+
+    const items = schedule(signed, start, end, digits(f.elements.deposit), digits(f.elements.rent));
+    const tl = document.getElementById("tl");
+    tl.innerHTML = "";
+    if (!items.length) { tl.hidden = true; document.getElementById("notes").hidden = true; return; }
+    const now = today();
+    for (const it of items) {
+      const li = document.createElement("li");
+      const lastDay = it.until || it.date;
+      if (lastDay < now) li.className = "past";
+      const days = Math.round((it.date - now) / 86400000);
+      li.innerHTML = '<div class="when"><b></b><span></span></div><div class="what"><strong></strong><p></p></div>';
+      if (it.until) {
+        li.querySelector(".when").classList.add("range");
+        li.querySelector(".when b").textContent = `${shortDate(it.date)} ~ ${shortDate(it.until)}`;
+      } else {
+        li.querySelector(".when b").textContent = shortDate(it.date);
+      }
+      li.querySelector(".when span").textContent = dday(it.date) + (it.until ? " 시작" : "");
+      li.querySelector("strong").textContent = it.title;
+      li.querySelector("p").textContent = it.desc;
+      if (it.tag) {
+        const t = document.createElement("span");
+        t.className = "tag " + (it.tag === "신고 대상" ? "soon" : "later");
+        t.textContent = it.tag;
+        li.querySelector(".what").appendChild(t);
+      }
+      if (lastDay >= now && days <= 14 && days >= 0) li.querySelector(".when span").classList.add("soon");
+      tl.appendChild(li);
+    }
+    tl.hidden = false;
+    document.getElementById("notes").hidden = false;
+  }
+  f.addEventListener("input", render);
+  f.addEventListener("change", render);
+  f.addEventListener("submit", (e) => e.preventDefault());
+  render();
+}
+</script>
+</body>
+</html>

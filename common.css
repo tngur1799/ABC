@@ -1,0 +1,115 @@
+/* 부동산 계약 계산기 공통 스타일
+   VOICE: 차분하고 믿을 수 있는 행정 서식 같은 말투
+   IDEA: 계약서처럼 칸이 나뉜 입력지와, 결과를 크게 적어 주는 영수증
+   COLOUR/TYPE: 흰 종이, 진한 남색 잉크, 판정 색은 도장색(빨강·황토·초록)
+   LAYOUT: 휴대폰 한 줄 기준, 왼쪽 정렬, 위에서 아래로 */
+:root {
+  color-scheme: light;
+  --paper: #F3F5F4;
+  --sheet: #FFFFFF;
+  --ink: #1E2A36;
+  --ink-soft: #55616D;
+  --line: #CBD3D9;
+  --seal-red: #C23A2B;
+  --seal-amber: #B7791F;
+  --seal-green: #2F7A57;
+  --focus: #2B5FA8;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-x: clip;
+}
+.wrap { max-width: 34rem; margin: 0 auto; padding: 1rem 1rem 4rem; }
+a { color: var(--focus); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.topnav { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; padding: 0.25rem 0 0.5rem; }
+.topnav a { color: var(--ink-soft); text-decoration: none; padding: 0.5rem 0; }
+.topnav a:hover { color: var(--ink); text-decoration: underline; }
+
+header h1 {
+  font-family: "AppleMyungjo", "Nanum Myeongjo", "Batang", serif;
+  font-size: 1.9rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0.5rem 0;
+  text-wrap: balance;
+}
+header p { margin: 0 0 1.5rem; color: var(--ink-soft); }
+
+.form-sheet { background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; }
+fieldset { border: 0; margin: 0; padding: 1.1rem 1rem 1.2rem; border-top: 1px solid var(--line); }
+fieldset:first-child { border-top: 0; }
+legend {
+  float: left; width: 100%; padding: 0; margin-bottom: 0.75rem;
+  font-weight: 700; font-size: 1.05rem;
+  display: flex; gap: 0.6rem; align-items: baseline;
+}
+legend .step {
+  flex: none; width: 1.6rem; height: 1.6rem;
+  border: 1.5px solid var(--ink); border-radius: 50%;
+  display: inline-grid; place-items: center;
+  font-size: 0.85rem; font-variant-numeric: tabular-nums;
+  transform: translateY(0.1rem);
+}
+fieldset > *:not(legend) { clear: both; }
+
+label.field { display: block; margin-top: 0.9rem; }
+label.field:first-of-type { margin-top: 0; }
+.label-text { display: block; font-weight: 600; font-size: 0.95rem; }
+.hint { display: block; color: var(--ink-soft); font-size: 0.85rem; line-height: 1.5; margin-top: 0.15rem; }
+
+select, input[type="text"], input[type="date"] {
+  width: 100%; margin-top: 0.4rem;
+  font: inherit; font-size: 1.05rem; color: var(--ink);
+  background: #fff; border: 1px solid var(--line); border-radius: 4px;
+  padding: 0.65rem 0.75rem; min-height: 44px;
+  appearance: none;
+}
+select {
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-soft) 50%), linear-gradient(135deg, var(--ink-soft) 50%, transparent 50%);
+  background-position: calc(100% - 1.1rem) 55%, calc(100% - 0.75rem) 55%;
+  background-size: 0.35rem 0.35rem; background-repeat: no-repeat;
+  padding-right: 2rem;
+}
+.money { position: relative; display: block; }
+.money input { padding-right: 3.5rem; font-variant-numeric: tabular-nums; text-align: right; }
+.money .unit { position: absolute; right: 0.75rem; top: calc(50% + 0.2rem); transform: translateY(-50%); color: var(--ink-soft); font-size: 0.95rem; pointer-events: none; }
+.readout { display: block; min-height: 1.3rem; font-size: 0.85rem; color: var(--ink-soft); text-align: right; margin-top: 0.2rem; font-variant-numeric: tabular-nums; }
+.two { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 0.6rem; }
+
+.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 0.5rem; }
+.choices label { display: block; border: 1px solid var(--line); border-radius: 4px; padding: 0.7rem 0.75rem; cursor: pointer; line-height: 1.35; min-height: 44px; }
+.choices input { position: absolute; opacity: 0; pointer-events: none; }
+.choices strong { display: block; font-size: 1rem; }
+.choices small { color: var(--ink-soft); font-size: 0.8rem; }
+.choices label:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: #F7F9FA; }
+.choices label:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* 결과지: 영수증처럼 큰 숫자 한 줄 + 아래 계산 근거 */
+.receipt { margin-top: 1.25rem; background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: 1.1rem 1rem 1rem; }
+.receipt .label { color: var(--ink-soft); font-size: 0.9rem; margin: 0; }
+.receipt .big { font-size: clamp(1.9rem, 8vw, 2.6rem); font-weight: 800; line-height: 1.15; margin: 0.15rem 0 0.2rem; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.receipt .sub { margin: 0; color: var(--ink-soft); font-size: 0.92rem; }
+.receipt table { width: 100%; border-collapse: collapse; margin-top: 0.9rem; font-size: 0.92rem; }
+.receipt td { padding: 0.5rem 0; border-top: 1px dashed var(--line); vertical-align: top; }
+.receipt td:last-child { text-align: right; font-variant-numeric: tabular-nums; padding-left: 0.6rem; white-space: nowrap; }
+.receipt td small { display: block; color: var(--ink-soft); font-size: 0.8rem; white-space: normal; }
+.notes { margin: 0.9rem 0 0; padding-left: 1.1rem; color: var(--ink-soft); font-size: 0.85rem; }
+.notes li { margin-top: 0.3rem; }
+.next { display: block; margin-top: 1rem; padding: 0.75rem 0.9rem; border: 1px solid var(--ink); border-radius: 4px; color: var(--ink); text-decoration: none; font-weight: 600; }
+.next small { display: block; font-weight: 400; color: var(--ink-soft); }
+
+footer { margin-top: 1.5rem; color: var(--ink-soft); font-size: 0.82rem; }
+footer p { margin: 0.4rem 0; }
+
+[hidden] { display: none !important; }

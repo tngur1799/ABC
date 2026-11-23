@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전월세 전환 계산기</title>
+<meta name="description" content="보증금을 낮추거나 올리면 월세가 얼마나 바뀌는지 법정 전환율 상한으로 계산해요.">
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav"><a href="index.html">‹ 계산기 목록</a></nav>
+  <header>
+    <h1>전월세 전환 계산기</h1>
+    <p>보증금을 바꾸면 월세가 얼마나 바뀌는지 계산해요. 집주인과 조건을 맞출 때 써 보세요.</p>
+  </header>
+
+  <form id="f" class="form-sheet" novalidate>
+    <fieldset>
+      <legend><span class="step">1</span>지금 조건</legend>
+      <div class="two">
+        <label class="field">
+          <span class="label-text">보증금</span>
+          <span class="money"><input type="text" inputmode="numeric" name="deposit" data-money autocomplete="off" placeholder="0"><span class="unit">만 원</span></span>
+          <span class="readout" data-for="deposit"></span>
+        </label>
+        <label class="field" style="margin-top:0">
+          <span class="label-text">월세</span>
+          <span class="money"><input type="text" inputmode="numeric" name="rent" data-money autocomplete="off" placeholder="0"><span class="unit">만 원</span></span>
+          <span class="readout" data-for="rent"></span>
+        </label>
+      </div>
+      <span class="hint">전세라면 월세는 0으로 두세요.</span>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="step">2</span>바꾸고 싶은 보증금</legend>
+      <label class="field">
+        <span class="label-text">새 보증금</span>
+        <span class="money"><input type="text" inputmode="numeric" name="target" data-money autocomplete="off" placeholder="0"><span class="unit">만 원</span></span>
+        <span class="readout" data-for="target"></span>
+      </label>
+      <label class="field">
+        <span class="label-text">전환율</span>
+        <span class="money"><input type="text" inputmode="decimal" name="rate" autocomplete="off" value="5"><span class="unit">% / 년</span></span>
+        <span class="hint">법정 상한은 연 10%와 '한국은행 기준금리 + 2%' 중 낮은 값이에요. 기준금리 3.00%(2026년 10월 22일 결정) 기준으로 5%예요.</span>
+      </label>
+    </fieldset>
+  </form>
+
+  <section class="receipt" id="out" aria-live="polite" hidden>
+    <p class="label" id="o-label"></p>
+    <p class="big" id="o-big"></p>
+    <p class="sub" id="o-sub"></p>
+    <table><tbody id="o-rows"></tbody></table>
+    <ul class="notes">
+      <li>법정 상한은 계약 기간 중에 보증금을 월세로 바꾸거나, 갱신하면서 바꿀 때 적용돼요. 새로 맺는 계약에는 적용되지 않는다는 것이 정부 해설이에요.</li>
+      <li>월세를 보증금으로 바꾸는 반대 방향에는 법으로 정한 비율이 없어요. 같은 비율로 계산한 참고값이에요.</li>
+      <li>계약 중 월세를 올릴 때는 5% 증액 상한도 따로 지켜야 해요.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>근거: 주택임대차보호법 제7조의2, 같은 법 시행령 제9조. 기준일 2026년 11월 20일.</p>
+    <p>입력한 숫자로 한 참고용 계산이에요. 입력한 내용은 저장되지 않아요.</p>
+  </footer>
+</div>
+<script src="common.js"></script>
+<script>
+{
+  const f = document.getElementById("f");
+  bindMoneyInputs(f);
+
+  // 다른 계산기에서 넘어온 값 채우기 (?d=보증금&r=월세&to=새 보증금, 만 원)
+  try {
+    const q = new URLSearchParams(location.search);
+    if (q.get("d")) setMoney(f.elements.deposit, Number(q.get("d")));
+    if (q.get("r")) setMoney(f.elements.rent, Number(q.get("r")));
+    if (q.get("to")) setMoney(f.elements.target, Number(q.get("to")));
+  } catch (e) {}
+
+  // 계산 (CALC-START)
+  function convert(deposit, rent, target, ratePct) {
+    const rate = ratePct / 100;
+    const diff = deposit - target;                      // +면 보증금을 낮춤
+    let newRent = rent + diff * rate / 12;              // 만 원
+    let capped = false;
+    if (newRent < 0) { newRent = 0; capped = true; }
+    const zeroRentDeposit = deposit + rent * 12 / rate; // 월세를 모두 보증금으로 바꾸면
+    return { rate, diff, newRent, change: newRent - rent, capped, zeroRentDeposit };
+  }
+  // (CALC-END)
+  window.__convert = convert;
+
+  function roundWon(manwon) { return Math.round(manwon * 10000 / 100) * 100; }
+
+  function render() {
+    const deposit = digits(f.elements.deposit);
+    const rent = digits(f.elements.rent);
+    const target = digits(f.elements.target);
+    const ratePct = parseFloat(f.elements.rate.value.replace(/[^0-9.]/g, "")) || 0;
+    const out = document.getElementById("out");
+    if (!deposit || !f.elements.target.value || !ratePct) { out.hidden = true; return; }
+
+    const r = convert(deposit, rent, target, ratePct);
+    const newRentWon = roundWon(r.newRent);
+    const changeWon = roundWon(r.change);
+
+    document.getElementById("o-label").textContent = `보증금 ${won(target)}일 때 월세`;
+    document.getElementById("o-big").textContent = newRentWon.toLocaleString("ko-KR") + "원";
+    let sub;
+    if (r.diff > 0) sub = `보증금을 ${won(r.diff)} 낮추면 월세가 최대 ${Math.abs(changeWon).toLocaleString("ko-KR")}원 올라요.`;
+    else if (r.diff < 0 && r.capped) sub = `보증금을 ${won(r.zeroRentDeposit)}까지만 올려도 월세가 0원이 돼요.`;
+    else if (r.diff < 0) sub = `보증금을 ${won(-r.diff)} 올리면 월세가 약 ${Math.abs(changeWon).toLocaleString("ko-KR")}원 내려가요.`;
+    else sub = "보증금이 그대로라 월세도 그대로예요.";
+    document.getElementById("o-sub").textContent = sub;
+
+    const rows = [
+      ["지금 조건", "", `${won(deposit)} / ${roundWon(rent).toLocaleString("ko-KR")}원`],
+      ["바꾼 조건", "", `${won(target)} / ${newRentWon.toLocaleString("ko-KR")}원`],
+      ["월세 변화", "보증금 차액 × 전환율 ÷ 12", (changeWon >= 0 ? "+" : "−") + Math.abs(changeWon).toLocaleString("ko-KR") + "원"],
+      ["1년 월세 변화", "", (changeWon >= 0 ? "+" : "−") + Math.abs(changeWon * 12).toLocaleString("ko-KR") + "원"],
+      ["지금 조건을 전세로 바꾸면", "월세 없이 보증금만 낼 때", won(r.zeroRentDeposit)],
+    ];
+    const tb = document.getElementById("o-rows");
+    tb.innerHTML = "";
+    for (const [a, b, c] of rows) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = "<td><span></span><small></small></td><td></td>";
+      tr.querySelector("span").textContent = a;
+      tr.querySelector("small").textContent = b;
+      tr.lastChild.textContent = c;
+      tb.appendChild(tr);
+    }
+    out.hidden = false;
+  }
+  f.addEventListener("input", render);
+  f.addEventListener("submit", (e) => e.preventDefault());
+  render();
+}
+</script>
+</body>
+</html>

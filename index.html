@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부동산 계약 계산기</title>
+<meta name="description" content="전월세 보증금 안전, 전월세 전환, 중개보수, 계약 일정을 광고 없이 무료로 계산해요.">
+<link rel="stylesheet" href="common.css">
+<style>
+  .hero { padding: 1.5rem 0 1rem; }
+  .hero h1 {
+    font-family: "AppleMyungjo", "Nanum Myeongjo", "Batang", serif;
+    font-size: clamp(2rem, 9vw, 2.8rem);
+    line-height: 1.12; letter-spacing: -0.03em; margin: 0 0 0.75rem;
+    text-wrap: balance;
+  }
+  .hero p { margin: 0; color: var(--ink-soft); max-width: 26rem; }
+
+  /* "만약 ~라면?" 질문 목록: 계약서 조항처럼 한 줄씩 */
+  .questions { list-style: none; margin: 1.5rem 0 0; padding: 0; background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; }
+  .questions li + li { border-top: 1px solid var(--line); }
+  .questions a {
+    display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 0.75rem; align-items: center;
+    padding: 1.05rem 1rem; color: var(--ink); text-decoration: none; min-height: 44px;
+  }
+  .questions a:hover { background: #F7F9FA; }
+  .questions .q { font-size: 1.15rem; font-weight: 700; line-height: 1.35; display: block; }
+  .questions .what { display: block; color: var(--ink-soft); font-size: 0.88rem; margin-top: 0.2rem; }
+  .questions .go { color: var(--ink-soft); font-size: 1.3rem; line-height: 1; }
+
+  .promise { margin-top: 1.5rem; display: grid; gap: 0.6rem; }
+  .promise p { margin: 0; padding-left: 0.9rem; border-left: 3px solid var(--ink); }
+  .promise b { display: block; }
+  .promise span { color: var(--ink-soft); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>계약 전에 궁금한 숫자, 먼저 계산해 보세요</h1>
+    <p>전월세 계약을 앞두고 "만약 이렇다면?" 싶을 때 쓰는 계산기 모음이에요. 광고 없이 모두 무료예요.</p>
+  </header>
+
+  <ul class="questions">
+    <li><a href="anjeon.html">
+      <span><span class="q">이 보증금, 보증보험 기준 안에 들어올까?</span><span class="what">전월세 안전 계산기 · HUG 전세반환보증 기준</span></span>
+      <span class="go" aria-hidden="true">›</span></a></li>
+    <li><a href="jeonhwan.html">
+      <span><span class="q">보증금을 낮추면 월세는 얼마나 오를까?</span><span class="what">전월세 전환 계산기 · 법정 전환율 상한</span></span>
+      <span class="go" aria-hidden="true">›</span></a></li>
+    <li><a href="boksu.html">
+      <span><span class="q">복비는 최대 얼마까지 낼 수 있을까?</span><span class="what">중개보수 계산기 · 매매·전세·월세</span></span>
+      <span class="go" aria-hidden="true">›</span></a></li>
+    <li><a href="iljeong.html">
+      <span><span class="q">보증보험이랑 갱신 요구, 언제까지 해야 할까?</span><span class="what">계약 일정 계산기 · 신고·보증·갱신 마감일</span></span>
+      <span class="go" aria-hidden="true">›</span></a></li>
+  </ul>
+
+  <section class="promise" aria-label="이 사이트의 약속">
+    <p><b>광고 없이 무료</b><span>회원가입도, 광고도 없어요.</span></p>
+    <p><b>공식 기준으로 계산</b><span>법령과 HUG 공식 기준을 쓰고, 각 계산기에 근거를 적어 두었어요.</span></p>
+    <p><b>참고용 계산</b><span>입력한 숫자로 한 계산이에요. 실제 계약 조건은 계약서와 각 기관 심사로 정해져요.</span></p>
+  </section>
+
+  <footer>
+    <p>기준일 2026년 11월 20일. 법령이나 기관 기준이 바뀌면 고쳐 둘게요.</p>
+  </footer>
+</div>
+</body>
+</html>
