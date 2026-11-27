@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>권리 카드. 실거주 갱신거절 손해배상</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#8A2F2A}a:hover{color:#6E2420}
+</style>
+</helmet>
+<div style="width: 390px; height: 3330px; box-sizing: border-box; background: #F5F6F2; color: #1D2A24; font-family: 'IBM Plex Sans KR', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="background: #1F5A46; color: #FFFFFF; padding: 16px 20px 10px; display: flex; align-items: center; justify-content: space-between">
+    <span style="font-size: 17px; font-weight: 600">[사이트 이름]</span>
+    <a href="Cards.dc.html" style="color: #FFFFFF; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; display: flex; align-items: center">권리 목록</a>
+  </header>
+
+  <article style="margin: 16px 20px 0; background: #FFFFFF; border: 1px solid #D6DBD3; border-top: 5px solid {{tone}}; border-radius: 14px; padding: 20px 18px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 13px; font-weight: 600; color: {{tone}}">문제가 생겼을 때</span>
+      <h1 style="margin: 0; font-size: 22px; line-height: 1.45; font-weight: 600; letter-spacing: -0.4px">집주인이 직접 산다며 갱신을 거절했는데, 다른 세입자가 들어왔다면</h1>
+      <p style="margin: 0; font-size: 14.5px; line-height: 1.7">집주인이 실거주를 이유로 계약갱신요구를 거절한 뒤 정당한 사유 없이 다른 사람에게 세를 놓았다면, 세입자는 손해배상을 청구하실 수 있습니다. 금액은 합의가 안 되면 법에 정한 방식으로 정합니다.</p>
+    </div>
+
+    <section style="display: flex; flex-direction: column; gap: 8px">
+      <h2 style="margin: 0; font-size: 14px; font-weight: 600; color: #55605A">해당되는 분</h2>
+      <div style="display: flex; gap: 8px; align-items: flex-start"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink: 0; margin-top: 3px"><path d="M3 8.4l3 3L13 4.6" stroke="{{tone}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size: 14px; line-height: 1.6">계약갱신요구권을 쓰셨는데</span></div>
+      <div style="display: flex; gap: 8px; align-items: flex-start"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink: 0; margin-top: 3px"><path d="M3 8.4l3 3L13 4.6" stroke="{{tone}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size: 14px; line-height: 1.6">집주인이 본인이나 가족이 살겠다며 거절했고</span></div>
+      <div style="display: flex; gap: 8px; align-items: flex-start"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink: 0; margin-top: 3px"><path d="M3 8.4l3 3L13 4.6" stroke="{{tone}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size: 14px; line-height: 1.6">갱신됐을 기간(2년) 안에 다른 세입자가 들어온 경우</span></div>
+    </section>
+
+    <section aria-labelledby="calc-h" style="background: #F8F1F0; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+      <h2 id="calc-h" style="margin: 0; font-size: 15px; font-weight: 600">내 경우 계산</h2>
+
+      <span style="font-size: 13.5px; font-weight: 600">거절당할 당시 내 계약</span>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <label for="d-old-dep" style="font-size: 13px; color: #3C4842">보증금</label>
+          <div style="display: flex; align-items: center; background: #FFFFFF; border: 1px solid #D8C9C7; border-radius: 8px; padding: 0 10px; height: 48px">
+            <input id="d-old-dep" inputmode="numeric" value="{{oldDepText}}" onChange="{{onOldDep}}" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 16px; text-align: right; background: transparent; color: #1D2A24">
+            <span style="font-size: 12.5px; color: #55605A; margin-left: 6px">만 원</span>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <label for="d-old-rent" style="font-size: 13px; color: #3C4842">월세</label>
+          <div style="display: flex; align-items: center; background: #FFFFFF; border: 1px solid #D8C9C7; border-radius: 8px; padding: 0 10px; height: 48px">
+            <input id="d-old-rent" inputmode="numeric" value="{{oldRentText}}" onChange="{{onOldRent}}" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 16px; text-align: right; background: transparent; color: #1D2A24">
+            <span style="font-size: 12.5px; color: #55605A; margin-left: 6px">만 원</span>
+          </div>
+        </div>
+      </div>
+
+      <span style="font-size: 13.5px; font-weight: 600; margin-top: 4px">새로 들어온 세입자의 계약</span>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <label for="d-new-dep" style="font-size: 13px; color: #3C4842">보증금</label>
+          <div style="display: flex; align-items: center; background: #FFFFFF; border: 1px solid #D8C9C7; border-radius: 8px; padding: 0 10px; height: 48px">
+            <input id="d-new-dep" inputmode="numeric" value="{{newDepText}}" onChange="{{onNewDep}}" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 16px; text-align: right; background: transparent; color: #1D2A24">
+            <span style="font-size: 12.5px; color: #55605A; margin-left: 6px">만 원</span>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <label for="d-new-rent" style="font-size: 13px; color: #3C4842">월세</label>
+          <div style="display: flex; align-items: center; background: #FFFFFF; border: 1px solid #D8C9C7; border-radius: 8px; padding: 0 10px; height: 48px">
+            <input id="d-new-rent" inputmode="numeric" value="{{newRentText}}" onChange="{{onNewRent}}" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 16px; text-align: right; background: transparent; color: #1D2A24">
+            <span style="font-size: 12.5px; color: #55605A; margin-left: 6px">만 원</span>
+          </div>
+        </div>
+      </div>
+
+      <div aria-live="polite" style="background: #FFFFFF; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 13px; color: #55605A">법에 정한 방식으로 계산한 손해배상액</span>
+          <span style="font-size: 30px; font-weight: 600; letter-spacing: -0.6px; color: {{tone}}">{{bestText}}</span>
+          <span style="font-size: 13.5px; line-height: 1.6; color: #3C4842">{{bestLine}}</span>
+        </div>
+      </div>
+      <div style="border-top: 1px solid #D9DEE6; display: flex; flex-direction: column">
+        <button type="button" aria-expanded="{{howExpanded}}" onClick="{{toggleHow}}" style="font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 10px 0 0; border: 0; background: transparent; color: #1D2A24; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left">
+          <sc-if value="{{howClosed}}" hint-placeholder-val="{{ true }}"><span>계산 방법 보기</span></sc-if>
+          <sc-if value="{{how}}" hint-placeholder-val="{{ false }}"><span>계산 방법 접기</span></sc-if>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink: 0; transform: rotate({{howDeg}}deg)"><path d="M4 6l4 4 4-4" stroke="#55605A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <sc-if value="{{how}}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top: 8px; background: #FFFFFF; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 12px">
+            <div style="display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px"><span style="color: #3C4842">① 내 월 임대료의 3개월분</span><span style="font-weight: {{w1}}">{{opt1Text}}</span></div>
+            <div style="display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px"><span style="color: #3C4842">② 새 세입자와의 임대료 차이 2년분</span><span style="font-weight: {{w2}}">{{opt2Text}}</span></div>
+            </div>
+            <p style="margin: 0; font-size: 12.5px; line-height: 1.6; color: #55605A">①과 ② 중 큰 금액을 청구하실 수 있습니다. 이사비 등 실제로 입은 손해가 더 크다면 그 금액을 청구하실 수도 있습니다.</p>
+
+            <p style="margin: 0; font-size: 12.5px; line-height: 1.6; color: #55605A">보증금은 법정 전환율 연 5.25%(한국은행 기준금리 연 3.25%에 2%p를 더한 값, 2026년 11월 26일 결정 기준)로 월 임대료로 바꿔 더했습니다. 기준금리가 바뀌면 전환율도 바뀌므로, 오래전에 갱신을 거절당하셨다면 그때 기준금리로 다시 계산해 보십시오.</p>
+          </div>
+        </sc-if>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 14px; font-weight: 600; color: #55605A">확인하고 청구하는 방법</h2>
+      <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+        <li style="display: flex; gap: 10px"><span style="width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid {{tone}}; color: {{tone}}; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-sizing: border-box">1</span><span style="font-size: 14px; line-height: 1.6">주민센터에서 그 집에 새 임대차 계약이 있었는지 정보를 요청합니다. 실거주를 이유로 갱신을 거절당한 세입자였던 분은 요청하실 수 있습니다.</span></li>
+        <li style="display: flex; gap: 10px"><span style="width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid {{tone}}; color: {{tone}}; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-sizing: border-box">2</span><span style="font-size: 14px; line-height: 1.6">집주인에게 내용증명으로 손해배상을 청구합니다.</span></li>
+        <li style="display: flex; gap: 10px"><span style="width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid {{tone}}; color: {{tone}}; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-sizing: border-box">3</span><span style="font-size: 14px; line-height: 1.6">합의가 안 되면 주택임대차분쟁조정위원회에 조정을 신청하거나 소송을 냅니다.</span></li>
+      </ol>
+    </section>
+
+    <section style="border: 1px solid #D6DBD3; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column">
+      <h2 style="margin: 0; font-size: 14.5px; font-weight: 600">
+        <button type="button" aria-expanded="{{caseExpanded}}" onClick="{{toggleCase}}" style="width: 100%; font: inherit; min-height: 52px; padding: 12px 14px; border: 0; background: #F7F8F5; color: #1D2A24; display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left">
+          <sc-if value="{{caseClosed}}" hint-placeholder-val="{{ true }}"><span>실제 조정 사례 보기</span></sc-if>
+          <sc-if value="{{caseOpen}}" hint-placeholder-val="{{ false }}"><span>실제 조정 사례 접기</span></sc-if>
+          <span style="display: flex; align-items: center; gap: 8px; flex-shrink: 0"><span style="font-size: 13px; font-weight: 400; color: #55605A">4건</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink: 0; transform: rotate({{caseDeg}}deg)"><path d="M4 6l4 4 4-4" stroke="#55605A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+      </h2>
+      <sc-if value="{{caseOpen}}" hint-placeholder-val="{{ false }}">
+        <div style="border-top: 1px solid #D6DBD3; display: flex; flex-direction: column">
+          <dl style="margin: 0; display: flex; flex-direction: column">
+            <div style="display: flex; gap: 12px; padding: 12px 14px; border-bottom: 1px solid #ECEFE9">
+              <dt style="width: 40px; flex-shrink: 0; font-size: 13px; font-weight: 600; color: {{tone}}">상황</dt>
+              <dd style="margin: 0; font-size: 14px; line-height: 1.6">새 집주인이 실거주를 이유로 갱신을 거절한 뒤 보증금 4천만 원·월세 180만 원에 다른 사람에게 세를 놓음. 전 세입자는 확정일자 부여현황으로 알아냄.</dd>
+            </div>
+            <div style="display: flex; gap: 12px; padding: 12px 14px; border-bottom: 1px solid #ECEFE9">
+              <dt style="width: 40px; flex-shrink: 0; font-size: 13px; font-weight: 600; color: {{tone}}">판단</dt>
+              <dd style="margin: 0; font-size: 14px; line-height: 1.6">문자·통화로 한 갱신 요구도 유효하고, 정당한 사유 없는 제3자 임대는 법정 손해배상 대상(6조의3 5·6항).</dd>
+            </div>
+            <div style="display: flex; gap: 12px; padding: 12px 14px">
+              <dt style="width: 40px; flex-shrink: 0; font-size: 13px; font-weight: 600; color: {{tone}}">결과</dt>
+              <dd style="margin: 0; font-size: 14px; line-height: 1.6">악의는 없었다는 점을 감안해 법정액보다 줄인 849만 원을 두 번에 나눠 배상.</dd>
+            </div>
+          </dl>
+          <div style="background: #F7F8F5; padding: 10px 14px; display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 12.5px; color: #55605A">출처: 한국부동산원 2025 임대차분쟁 조정사례집 54쪽</span>
+            <a href="https://www.reb.or.kr/reb/cm/cntnts/cntntsView.do?mi=10257&amp;cntntsId=1482" target="_blank" rel="noopener" style="font-size: 13.5px; min-height: 44px; display: flex; align-items: center">사례집 원문 보기</a>
+          </div>
+          <div style="border-top: 1px solid #ECEFE9; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+            <h3 style="margin: 0; font-size: 13px; font-weight: 600">비슷한 사례</h3>
+            <div style="border-top: 1px solid #ECEFE9; padding-top: 8px; display: flex; flex-direction: column; gap: 4px">
+              <span style="font-size: 12px; font-weight: 600; color: {{tone}}">조정 사례</span>
+              <span style="font-size: 13.5px; line-height: 1.6">실거주를 이유로 갱신을 거절해 세입자가 먼저 나갔는데, 집주인이 곧바로 집을 팖.</span>
+              <span style="font-size: 13px; line-height: 1.6; color: #3C4842">결과: 세입자가 쓴 중개수수료·이사비를 한도로 200만 원 배상.</span>
+              <a href="https://www.reb.or.kr/reb/cm/cntnts/cntntsView.do?mi=10257&amp;cntntsId=1482" target="_blank" rel="noopener" style="font-size: 12.5px; line-height: 1.5; min-height: 44px; display: flex; align-items: center">한국부동산원 2025 임대차분쟁 조정사례집 57쪽 원문 보기</a>
+            </div>
+            <div style="border-top: 1px solid #ECEFE9; padding-top: 8px; display: flex; flex-direction: column; gap: 4px">
+              <span style="font-size: 12px; font-weight: 600; color: {{tone}}">조정 사례</span>
+              <span style="font-size: 13.5px; line-height: 1.6">&#x27;아들이 들어와 살 것&#x27;이라는 집주인 말에 세입자가 나갔음.</span>
+              <span style="font-size: 13px; line-height: 1.6; color: #3C4842">결과: 법정 손해배상액보다 다소 적은 150만 원 배상.</span>
+              <a href="https://www.hldcc.or.kr/" target="_blank" rel="noopener" style="font-size: 12.5px; line-height: 1.5; min-height: 44px; display: flex; align-items: center">대한법률구조공단 2025 임대차분쟁 조정사례집 78쪽 원문 보기</a>
+            </div>
+            <div style="border-top: 1px solid #ECEFE9; padding-top: 8px; display: flex; flex-direction: column; gap: 4px">
+              <span style="font-size: 12px; font-weight: 600; color: {{tone}}">상담 사례</span>
+              <span style="font-size: 13.5px; line-height: 1.6">집주인 아들이 산다는 말에 나갔는데 다른 세입자가 들어옴.</span>
+              <span style="font-size: 13px; line-height: 1.6; color: #3C4842">정리: 이사비·중개보수 같은 실제 손해도 증명하면 청구 가능.</span>
+              <a href="https://www.reb.or.kr/reb/cm/cntnts/cntntsView.do?mi=10257&amp;cntntsId=1482" target="_blank" rel="noopener" style="font-size: 12.5px; line-height: 1.5; min-height: 44px; display: flex; align-items: center">한국부동산원 2025 임대차 상담사례집 64쪽 원문 보기</a>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+    </section>
+
+    <section style="border-top: 1px solid #E4E8E2; padding-top: 14px; display: flex; flex-direction: column; gap: 6px">
+      <h2 style="margin: 0; font-size: 14px; font-weight: 600; color: #55605A">근거</h2>
+      <p style="margin: 0; font-size: 13.5px; line-height: 1.65">주택임대차보호법 제6조의3 제5항, 제6항.</p>
+      <a href="https://www.law.go.kr/" target="_blank" rel="noopener" style="font-size: 13.5px; min-height: 44px; display: flex; align-items: center">국가법령정보센터에서 원문 보기</a>
+      <div style="border-top: 1px solid #D9DEE6; display: flex; flex-direction: column">
+        <button type="button" aria-expanded="{{basisExpanded}}" onClick="{{toggleBasis}}" style="font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 10px 0 0; border: 0; background: transparent; color: #1D2A24; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left">
+          <sc-if value="{{basisClosed}}" hint-placeholder-val="{{ true }}"><span>조문 풀이 보기</span></sc-if>
+          <sc-if value="{{basis}}" hint-placeholder-val="{{ false }}"><span>조문 풀이 접기</span></sc-if>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink: 0; transform: rotate({{basisDeg}}deg)"><path d="M4 6l4 4 4-4" stroke="#55605A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <sc-if value="{{basis}}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top: 8px; background: #F5F6F2; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 12px">
+            <div style="display: flex; flex-direction: column; gap: 4px">
+            <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">손해배상액</span>
+            <span style="font-size: 13.5px; line-height: 1.6">합의가 없으면 ① 갱신거절 당시 환산월차임의 3개월분, ② 새 임대의 환산월차임과의 차액 2년분, ③ 실제 손해액 가운데 큰 금액입니다.</span>
+            <span style="font-size: 12px; line-height: 1.5; color: #55605A">근거: 주택임대차보호법 제6조의3 제6항</span>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </section>
+  </article>
+
+  <section style="margin: 16px 20px 0; display: flex; flex-direction: column; gap: 8px">
+    <h2 style="margin: 0; font-size: 14px; font-weight: 600; color: #55605A">함께 알아 두실 권리</h2>
+    <a href="Card28.dc.html" style="display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #D6DBD3; border-radius: 10px; padding: 14px; text-decoration: none; color: #1D2A24; min-height: 44px">
+      <span style="font-size: 14.5px; line-height: 1.5">갱신할 때 집주인이 올릴 수 있는 금액은 5%까지입니다</span>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink: 0"><path d="M6 3l5 5-5 5" stroke="#55605A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a href="Card52.dc.html" style="display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #D6DBD3; border-radius: 10px; padding: 14px; text-decoration: none; color: #1D2A24; min-height: 44px">
+      <span style="font-size: 14.5px; line-height: 1.5">분쟁조정위원회는 소송보다 싸고 빠릅니다</span>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink: 0"><path d="M6 3l5 5-5 5" stroke="#55605A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <button type="button" style="margin-top: 6px; font: inherit; font-size: 15px; font-weight: 600; height: 50px; border-radius: 10px; border: 1.5px solid #1D2A24; background: transparent; color: #1D2A24; display: flex; align-items: center; justify-content: center; gap: 8px">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v9M5.5 5.5L9 2l3.5 3.5M3 10v5h12v-5" stroke="#1D2A24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      이 내용 공유하기
+    </button>
+  </section>
+
+  <footer style="margin-top: auto; padding: 18px 20px 26px; font-size: 12px; color: #55605A; line-height: 1.65">계산 금액은 법에 정한 방식에 따른 참고 금액이며, 실제 청구 가능 여부는 사정에 따라 다릅니다. 청구 전에 대한법률구조공단(국번 없이 132) 상담을 권합니다.</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":3330}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { caseOpen: false, more: '', basis: false, oldDep: 20000, oldRent: 0, newDep: 24000, newRent: 0 };
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var RATE = 0.0525;
+    var num = function (e) { return parseInt(String(e.target.value).replace(/[^0-9]/g, ''), 10) || 0; };
+    var comma = function (v) { return Number(v).toLocaleString('ko-KR'); };
+    var won = function (manwon) {
+      var v = Math.round(manwon * 10000);
+      if (v <= 0) return '0 원';
+      var eok = Math.floor(v / 100000000);
+      var man = Math.floor((v % 100000000) / 10000);
+      var out = '';
+      if (eok) out += eok + '억 ';
+      if (man) out += comma(man) + '만 ';
+      return (out || comma(v) + ' ').trim() + ' 원';
+    };
+    var oldMonthly = s.oldRent + s.oldDep * RATE / 12;
+    var newMonthly = s.newRent + s.newDep * RATE / 12;
+    var opt1 = oldMonthly * 3;
+    var opt2 = Math.max(0, newMonthly - oldMonthly) * 24;
+    var best = Math.max(opt1, opt2);
+    var tg = this, ts = this.state;
+    return {
+      caseOpen: !!ts.caseOpen, caseClosed: !ts.caseOpen, caseExpanded: ts.caseOpen ? 'true' : 'false', caseDeg: ts.caseOpen ? 180 : 0,
+      toggleCase: function () { tg.setState({ caseOpen: !ts.caseOpen }); },
+      how: ts.more === 'how', howClosed: ts.more !== 'how', howExpanded: ts.more === 'how' ? 'true' : 'false', howDeg: ts.more === 'how' ? 180 : 0,
+      toggleHow: function () { tg.setState({ more: ts.more === 'how' ? '' : 'how' }); },
+      basis: !!ts.basis, basisClosed: !ts.basis, basisExpanded: ts.basis ? 'true' : 'false', basisDeg: ts.basis ? 180 : 0,
+      toggleBasis: function () { tg.setState({ basis: !ts.basis }); },
+      bestLine: opt1 >= opt2 ? '① 내 월 임대료의 3개월분이 더 커서 이 금액입니다.' : '② 새 세입자와의 임대료 차이 2년분이 더 커서 이 금액입니다.',
+      tone: '#8A2F2A',
+      oldDepText: comma(s.oldDep), oldRentText: comma(s.oldRent),
+      newDepText: comma(s.newDep), newRentText: comma(s.newRent),
+      opt1Text: won(opt1), opt2Text: won(opt2), bestText: won(best),
+      w1: opt1 >= opt2 ? '600' : '400',
+      w2: opt2 > opt1 ? '600' : '400',
+      onOldDep: function (e) { self.setState({ oldDep: num(e) }); },
+      onOldRent: function (e) { self.setState({ oldRent: num(e) }); },
+      onNewDep: function (e) { self.setState({ newDep: num(e) }); },
+      onNewRent: function (e) { self.setState({ newRent: num(e) }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

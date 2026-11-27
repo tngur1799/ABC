@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>계산기. 전세사기 피해자</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F3C68}a:hover{color:#14233A}
+</style>
+</helmet>
+<section aria-labelledby="cf-h" style="width: 100%; box-sizing: border-box; background: #F2F5F9; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 14px; font-family: 'IBM Plex Sans KR', sans-serif; color: #1D2A24">
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <h2 id="cf-h" style="margin: 0; font-size: 15px; font-weight: 600">{{title}}</h2>
+    <span style="font-size: 13px; color: #3C4842; line-height: 1.55">{{lead}}</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="cf-dep" style="font-size: 13.5px; font-weight: 600">1. 보증금</label>
+      <div style="display: flex; align-items: center; background: #FFFFFF; border: 1px solid #C5CDD8; border-radius: 8px; padding: 0 12px; height: 48px">
+        <input id="cf-dep" inputmode="numeric" value="{{depText}}" onChange="{{onDep}}" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 16px; text-align: right; background: transparent; color: #1D2A24">
+        <span style="font-size: 13px; color: #55605A; margin-left: 6px">만 원</span>
+      </div>
+    </div>
+  </div>
+
+  <sc-if value="{{isCheck}}" hint-placeholder-val="{{ true }}">
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <span id="cf-items" style="font-size: 13.5px; font-weight: 600">2. 해당하는 것을 고르십시오</span>
+    <div role="group" aria-labelledby="cf-items" style="display: flex; flex-direction: column; gap: 6px">
+      <sc-for list="{{items}}" as="c" hint-placeholder-count="5">
+        <button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="text-align: left; font: inherit; font-size: 14px; line-height: 1.5; min-height: 48px; padding: 10px 12px; border-radius: 8px; border: 1px solid #C5CDD8; background: #FFFFFF; color: #1D2A24; display: flex; align-items: center; gap: 10px">
+          <span style="width: 20px; height: 20px; border-radius: 4px; border: 1.6px solid {{c.border}}; background: {{c.bg}}; flex-shrink: 0; box-sizing: border-box"></span>
+          <span>{{c.label}}</span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+  </sc-if>
+  <sc-if value="{{isMin}}" hint-placeholder-val="{{ false }}">
+  <div style="display: flex; flex-direction: column; gap: 10px">
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span id="cf-kind" style="font-size: 13.5px; font-weight: 600">2. 어떤 피해입니까?</span>
+    <div role="group" aria-labelledby="cf-kind" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+      <sc-for list="{{kinds}}" as="p" hint-placeholder-count="2">
+        <button type="button" aria-pressed="{{p.pressed}}" onClick="{{p.pick}}" style="font: inherit; font-size: 14px; line-height: 1.4; min-height: 44px; padding: 8px; border-radius: 8px; border: 1px solid {{p.border}}; background: {{p.bg}}; color: #1D2A24; font-weight: {{p.weight}}">{{p.label}}</button>
+      </sc-for>
+    </div>
+  </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="cf-back" style="font-size: 13.5px; font-weight: 600">3. 경매 배당·집주인 등에게서 돌려받은 돈</label>
+      <div style="display: flex; align-items: center; background: #FFFFFF; border: 1px solid #C5CDD8; border-radius: 8px; padding: 0 12px; height: 48px">
+        <input id="cf-back" inputmode="numeric" value="{{backText}}" onChange="{{onBack}}" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 16px; text-align: right; background: transparent; color: #1D2A24">
+        <span style="font-size: 13px; color: #55605A; margin-left: 6px">만 원</span>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="cf-aid" style="font-size: 13.5px; font-weight: 600">4. 경매차익·임대료로 지원받은 돈</label>
+      <div style="display: flex; align-items: center; background: #FFFFFF; border: 1px solid #C5CDD8; border-radius: 8px; padding: 0 12px; height: 48px">
+        <input id="cf-aid" inputmode="numeric" value="{{aidText}}" onChange="{{onAid}}" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 16px; text-align: right; background: transparent; color: #1D2A24">
+        <span style="font-size: 13px; color: #55605A; margin-left: 6px">만 원</span>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <div aria-live="polite" style="background: #FFFFFF; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px; border: 1px solid #D9DEE6">
+    <span style="font-size: 13px; color: #55605A">{{resultLabel}}</span>
+    <span style="font-size: 22px; font-weight: 600; line-height: 1.3; color: {{resultColor}}">{{resultText}}</span>
+    <span style="font-size: 13.5px; line-height: 1.6">{{resultLine}}</span>
+    <span style="font-size: 13.5px; line-height: 1.6">{{capLine}}</span>
+  </div>
+
+  <div style="border-top: 1px solid #D9DEE6; display: flex; flex-direction: column">
+    <button type="button" aria-expanded="{{howExpanded}}" onClick="{{toggleHow}}" style="font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 10px 0 0; border: 0; background: transparent; color: #1D2A24; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left">
+      <sc-if value="{{howClosed}}" hint-placeholder-val="{{ true }}"><span>계산 방법 보기</span></sc-if>
+      <sc-if value="{{how}}" hint-placeholder-val="{{ false }}"><span>계산 방법 접기</span></sc-if>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink: 0; transform: rotate({{howDeg}}deg)"><path d="M4 6l4 4 4-4" stroke="#55605A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <sc-if value="{{how}}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top: 8px; background: #FFFFFF; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 12px">
+        <sc-if value="{{isCheck}}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">네 가지 요건</span>
+        <span style="font-size: 13.5px; line-height: 1.6">① 대항력과 확정일자, ② 보증금 5억 원 이하(시·도 여건에 따라 2억 원 범위에서 올려 최대 7억 원), ③ 2명 이상 세입자의 피해(또는 예상), ④ 집주인이 돌려줄 생각이 없었다고 의심할 상당한 이유. 경매가 끝난 세입자는 ①과 ③을 보지 않습니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">근거: 전세사기피해자 지원 및 주거안정에 관한 특별법 제3조(서울주거포털 안내)</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">요건 일부만 갖춘 경우</span>
+        <span style="font-size: 13.5px; line-height: 1.6">대항력은 없지만 ②·④를 갖춘 경우(이중계약, 신탁사기 등 권한 없는 사람과 맺은 계약)는 일반 금융지원과 긴급복지를 받을 수 있고, 경·공매 특례는 없습니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">근거: 서울주거포털 전세사기피해자 결정 안내</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">받지 못하는 경우</span>
+        <span style="font-size: 13.5px; line-height: 1.6">보증보험에 들었거나, 보증금이 최우선변제 소액보증금 이하이거나, 대항력·우선변제권으로 보증금 전액을 돌려받을 수 있으면 해당하지 않습니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">근거: 서울주거포털 전세사기피해자 결정 안내</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">신청</span>
+        <span style="font-size: 13.5px; line-height: 1.6">전세사기피해자 지원관리시스템(온라인)이나 주소지 시·군·구(이사했다면 피해주택이 있는 시·군·구)에 신청합니다. 시·도 조사 30일, 위원회 결정 30일(15일 연장 가능)이 걸리고, 결과를 받은 날부터 30일 안에 이의신청할 수 있습니다. 특별법은 2027년 5월 31일까지 효력이 있습니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">근거: 서울주거포털 안내, 특별법 부칙</span>
+        </div>
+        </div>
+        </sc-if>
+        <sc-if value="{{isMin}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px">
+        <sc-for list="{{howRows}}" as="h" hint-placeholder-count="6">
+        <div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #3C4842">{{h.label}}</span><span style="text-align: right; font-weight: {{h.weight}}; color: {{h.color}}">{{h.value}}</span></div>
+        </sc-for>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">계산</span>
+        <span style="font-size: 13.5px; line-height: 1.6">보증금의 3분의 1에서 피해회복금(경매 배당액, 집주인 등에게서 돌려받은 돈, 경매차익 지원액, 임대료 재정지원액)을 뺀 금액을 줍니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">근거: 국토교통부 보도(대한민국 정책브리핑 2026.11.9)</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">대상</span>
+        <span style="font-size: 13.5px; line-height: 1.6">피해자로 결정된 세입자 가운데 보증금이 5억 원 이하이고 피해회복금이 보증금의 3분의 1에 못 미치는 사람입니다. 이미 경·공매가 끝난 피해자도 받을 수 있습니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">근거: 국토교통부 보도(대한민국 정책브리핑 2026.11.9), 특별법 제25조의9(2026.11.13 시행)</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">신청과 결정</span>
+        <span style="font-size: 13.5px; line-height: 1.6">LH 청약플러스(온라인)나 LH 지역본부에 신청합니다. 경·공매가 끝난 뒤(LH가 집을 사들이는 경우는 경매차익 산정 뒤)에 신청하고, LH는 90일 안에 결정합니다(30일 연장 가능). 결정에 이의가 있으면 30일 안에 신청합니다. 피해자로 결정된 날부터 3년 안에 신청해야 하고, 제도 시행 전에 결정된 피해자는 2026년 11월 13일부터 3년을 셉니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">근거: 대한민국 정책브리핑 2026.11.9, 특별법 제25조의9</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">신탁사기 등</span>
+        <span style="font-size: 13.5px; line-height: 1.6">권한 없는 사람과 계약한 피해자는 집 처분이 끝나기 전에도 3분의 1에서 이미 받은 돈을 뺀 금액을 먼저 받고 나중에 정산합니다(선지급-후정산).</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">근거: 대한민국 정책브리핑 2026.11.9</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">받지 못하는 경우</span>
+        <span style="font-size: 13.5px; line-height: 1.6">대한민국 국적이 없거나, 피해주택을 직접 샀거나, 2026년 11월 13일 뒤 시작된 경·공매에서 배당요구를 하지 않았거나, 선지급금을 이미 받은 경우는 신청할 수 없다고 안내됐습니다. 최소지원금을 받으면 공공임대주택 지원은 받을 수 없습니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">근거: 특별법 제25조의9 제2항·제3항(언론 정리)</span>
+        </div>
+        </div>
+        </sc-if>
+      </div>
+    </sc-if>
+  </div>
+  <div style="border-top: 1px solid #D9DEE6; display: flex; flex-direction: column">
+    <button type="button" aria-expanded="{{whyExpanded}}" onClick="{{toggleWhy}}" style="font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 10px 0 0; border: 0; background: transparent; color: #1D2A24; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left">
+      <sc-if value="{{whyClosed}}" hint-placeholder-val="{{ true }}"><span>판단 근거 보기</span></sc-if>
+      <sc-if value="{{why}}" hint-placeholder-val="{{ false }}"><span>판단 근거 접기</span></sc-if>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink: 0; transform: rotate({{whyDeg}}deg)"><path d="M4 6l4 4 4-4" stroke="#55605A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <sc-if value="{{why}}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top: 8px; background: #FFFFFF; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 12px">
+        <p style="margin: 0; font-size: 12.5px; line-height: 1.6; color: #55605A">법 조문이 아니라 실제 사례에서 가져온 내용입니다.</p>
+        <sc-if value="{{isCheck}}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">우선매수권이 실제로 쓰인 규모</span>
+        <span style="font-size: 13.5px; line-height: 1.6">보도 사례 G03에 따르면 2026년 7월 말까지 피해자 결정이 4만 278건이었고, 피해자가 넘긴 우선매수권으로 LH가 사들인 피해주택이 1만 256호였습니다. 피해자는 경매 차익을 보증금 삼아 최대 10년을 그 집에 삽니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">출처: 뉴시스 2026.8.7 보도(국토교통부 집계)</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">직접 행사한 사례</span>
+        <span style="font-size: 13.5px; line-height: 1.6">보도 사례 G04에서는 LH 지원을 받을 수 없던 외국인 피해자가 1순위 입찰가로 우선매수권을 직접 행사해 집을 낙찰받았습니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">출처: 주간경향 2025.8.25 보도</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">처음 값</span>
+        <span style="font-size: 13.5px; line-height: 1.6">보도 사례 G06의 서울 은평구 피해자는 보증금 2억 5천만 원을 돌려받지 못했습니다. 이 보증금을 처음 값으로 넣었습니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">출처: YTN 2023.5.2 보도</span>
+        </div>
+        <a href="https://www.newsis.com/view/NISX20260806_0003739102" target="_blank" rel="noopener" style="font-size: 13.5px; min-height: 44px; display: flex; align-items: center">보도 사례 G03 원문 보기</a>
+        <a href="https://weekly.khan.co.kr/article/202508250600021" target="_blank" rel="noopener" style="font-size: 13.5px; min-height: 44px; display: flex; align-items: center">보도 사례 G04 원문 보기</a>
+        <a href="https://www.ytn.co.kr/_ln/0103_202305020510413179" target="_blank" rel="noopener" style="font-size: 13.5px; min-height: 44px; display: flex; align-items: center">보도 사례 G06 원문 보기</a>
+        </div>
+        </sc-if>
+        <sc-if value="{{isMin}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">처음 값</span>
+        <span style="font-size: 13.5px; line-height: 1.6">보도 사례 G06의 서울 은평구 피해자는 보증금 2억 5천만 원을 한 푼도 돌려받지 못했습니다. 이 금액을 넣으면 최소보장으로 받을 금액이 나옵니다(피해자 결정을 받았다고 가정).</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">출처: YTN 2023.5.2 보도</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">아직 지급 사례는</span>
+        <span style="font-size: 13.5px; line-height: 1.6">보도 사례 G05처럼 제도가 2026년 11월 13일 시작돼, 실제 지급 사례는 아직 공개되지 않았습니다. 사례가 나오면 바꾸겠습니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">출처: 뉴스토마토 2026.11.11 보도</span>
+        </div>
+        <a href="https://www.ytn.co.kr/_ln/0103_202305020510413179" target="_blank" rel="noopener" style="font-size: 13.5px; min-height: 44px; display: flex; align-items: center">보도 사례 G06 원문 보기</a>
+        <a href="https://newstomato.com/ReadNews.aspx?no=1320092" target="_blank" rel="noopener" style="font-size: 13.5px; min-height: 44px; display: flex; align-items: center">보도 사례 G05 원문 보기</a>
+        <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148975298" target="_blank" rel="noopener" style="font-size: 13.5px; min-height: 44px; display: flex; align-items: center">정책브리핑 최소보장제 안내 보기</a>
+        </div>
+        </sc-if>
+      </div>
+    </sc-if>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tone":{"editor":"color","default":"#8A2F2A"},"mode":{"editor":"enum","options":["priority","support","min"],"default":"priority"},"$preview":{"width":320,"height":1880}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { more: '', dep: 25000, items: [true, true, true, true, true], kind: 'normal', back: 0, aid: 0 };
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var tone = this.props.tone ?? '#8A2F2A';
+    var mode = String(this.props.mode ?? '');
+    var num = function (e) { return parseInt(String(e.target.value).replace(/[^0-9]/g, ''), 10) || 0; };
+    var comma = function (v) { return Number(v).toLocaleString('ko-KR'); };
+    var fmt = function (v) {
+      v = Math.round(v);
+      if (v <= 0) return '0원';
+      var eok = Math.floor(v / 100000000), man = Math.floor((v % 100000000) / 10000), rest = v % 10000;
+      var out = (eok ? eok + '억 ' : '') + (man ? comma(man) + '만 ' : '');
+      return rest ? out + comma(rest) + '원' : out.trim() + ' 원';
+    };
+    var won = function (manwon) { return fmt(Math.round(manwon * 10000 / 100) * 100); };
+    var pick = function (opts, cur, key) {
+      return opts.map(function (o) {
+        var on = o[0] === cur;
+        return { label: o[1], pressed: on ? 'true' : 'false', bg: on ? '#E8EEF6' : '#FFFFFF', border: on ? tone : '#C5CDD8', weight: on ? '600' : '400',
+          pick: function () { var x = {}; x[key] = o[0]; self.setState(x); } };
+      });
+    };
+    var checks = function (items, key) {
+      return items.map(function (label, i) {
+        var on = !!s[key][i];
+        return { label: label, pressed: on ? 'true' : 'false', bg: on ? tone : '#FFFFFF', border: on ? tone : '#8D97A6',
+          pick: function () { var arr = s[key].slice(); arr[i] = !on; var x = {}; x[key] = arr; self.setState(x); } };
+      });
+    };
+    var row = function (label, value, bold) { return { label: label, value: value, weight: bold ? '600' : '400', color: '#1D2A24' }; };
+    var min = mode === 'min';
+    var ITEMS = ["전입신고와 입주를 하고 확정일자를 받았습니다(임차권등기·전세권도 됩니다)", "경매·공매가 시작됐거나 집주인 파산·회생, 세금 압류 등으로 2명 이상의 세입자가 보증금을 못 받거나 못 받을 것 같습니다", "집주인이 수사를 받거나, 속였거나, 갚을 능력 없는 사람에게 집을 넘기는 등 돌려줄 생각이 없었다고 의심할 이유가 있습니다", "처음 임대차계약을 2025년 5월 31일까지 맺었습니다", "보증보험에 들지 않았고, 최우선변제나 경매 배당으로 보증금 전액을 돌려받을 수 없습니다"];
+    var c = s.items;
+    var depOk = s.dep > 0 && s.dep <= 50000;
+    var depMaybe = s.dep > 50000 && s.dep <= 70000;
+    var text, line, cap, color = tone;
+    var howRows = [];
+    if (!min) {
+      var all = c[0] && c[1] && c[2] && c[3] && c[4] && (depOk || depMaybe);
+      var part = !c[0] && c[2] && c[3] && c[4] && (depOk || depMaybe);
+      if (all) {
+        text = '피해자 결정을 신청해 볼 만합니다';
+        line = mode === 'support' ? '결정을 받으면 저리 대출·대환, 공공임대, 긴급복지, 경·공매 유예와 대행 지원 등을 받을 수 있습니다.' :
+               '결정을 받으면 경매에서 같은 값으로 먼저 사들일 수 있는 우선매수권이 생기고, LH에 넘기면 LH가 사들여 그 집에 최대 10년 살 수 있습니다.';
+        cap = depMaybe ? '보증금이 5억 원을 넘어, 위원회가 시·도 기준을 올린 경우에만 대상이 됩니다.' : '';
+      } else if (part) {
+        text = '일부 지원만 받을 수 있습니다'; color = '#8A5300';
+        line = '대항력이 없어도 보증금과 집주인 의도 요건을 갖추면 일반 금융지원과 긴급복지를 받을 수 있고, 경·공매 특례는 없습니다.';
+        cap = '';
+      } else {
+        text = '요건이 부족합니다'; color = '#9E2B25';
+        var miss = [];
+        if (!c[0]) miss.push('대항력·확정일자');
+        if (!(depOk || depMaybe)) miss.push('보증금 7억 원 이하');
+        if (!c[1]) miss.push('2명 이상의 피해');
+        if (!c[2]) miss.push('집주인 의도 의심');
+        if (!c[3]) miss.push('2025년 5월 31일까지 맺은 계약');
+        if (!c[4]) miss.push('보증보험·자력 회수가 없을 것');
+        line = '부족한 요건: ' + miss.join(', ') + '.';
+        cap = '경매가 이미 끝났다면 대항력과 다수 피해 요건은 보지 않으니 지자체에 문의해 보십시오.';
+      }
+    } else {
+      var third = s.dep / 3;
+      var got = s.back + s.aid;
+      var pay = Math.max(0, third - got);
+      howRows = [row('보증금의 3분의 1', won(third)), row('피해회복금 합계', won(got)), row('최소지원금', won(pay), true)];
+      if (s.dep <= 0) { text = '보증금을 넣어 주십시오'; line = ''; cap = ''; color = '#8A5300'; }
+      else if (s.dep > 50000) { text = '대상이 아닙니다'; line = '최소지원금은 보증금 5억 원 이하인 피해자가 받습니다.'; cap = ''; color = '#9E2B25'; }
+      else if (pay <= 0) { text = '받을 금액이 없습니다'; line = '이미 돌려받은 돈이 보증금의 3분의 1(' + won(third) + ') 이상입니다.'; cap = ''; color = '#8A5300'; }
+      else {
+        text = '약 ' + won(pay);
+        line = '보증금의 3분의 1(' + won(third) + ')에서 돌려받은 ' + won(got) + '을 뺀 금액입니다.';
+        cap = s.kind === 'trust' ? '신탁사기 등은 경·공매가 끝나기 전에 먼저 받고 나중에 정산합니다.' : '경·공매가 끝난 뒤 LH에 신청하고, 받으면 공공임대주택 지원은 받을 수 없습니다.';
+      }
+    }
+    return {
+      how: s.more === 'how', howClosed: s.more !== 'how', howExpanded: s.more === 'how' ? 'true' : 'false', howDeg: s.more === 'how' ? 180 : 0,
+      toggleHow: function () { self.setState({ more: s.more === 'how' ? '' : 'how' }); },
+      why: s.more === 'why', whyClosed: s.more !== 'why', whyExpanded: s.more === 'why' ? 'true' : 'false', whyDeg: s.more === 'why' ? 180 : 0,
+      toggleWhy: function () { self.setState({ more: s.more === 'why' ? '' : 'why' }); },
+      tone: tone,
+      isCheck: !min, isMin: min,
+      title: min ? '보증금 3분의 1 최소보장 계산' : '전세사기 피해자 요건 점검',
+      lead: min ? '피해자로 결정됐는데 돌려받은 돈이 보증금의 3분의 1에 못 미치면 그 차액을 받습니다.' : '네 가지 요건을 갖추면 피해자로 결정돼 우선매수권과 주거·금융 지원을 받을 수 있습니다.',
+      items: checks(ITEMS, 'items'), kinds: pick([['normal', '일반 피해'], ['trust', '신탁사기 등 무권계약']], s.kind, 'kind'),
+      depText: comma(s.dep), backText: comma(s.back), aidText: comma(s.aid), howRows: howRows,
+      resultLabel: min ? '최소보장으로 받을 금액(2026년 11월 13일부터)' : '피해자 결정 요건 점검', resultText: text, resultLine: line, capLine: cap, resultColor: color,
+      onDep: function (e) { self.setState({ dep: num(e) }); },
+      onBack: function (e) { self.setState({ back: num(e) }); },
+      onAid: function (e) { self.setState({ aid: num(e) }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

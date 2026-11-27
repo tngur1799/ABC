@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>계산기. 중개보수</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<section aria-labelledby="cf-h" style="width: 100%; box-sizing: border-box; background: #F2F5F9; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 14px; font-family: 'IBM Plex Sans KR', sans-serif; color: #1D2A24">
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <h2 id="cf-h" style="margin: 0; font-size: 15px; font-weight: 600">{{title}}</h2>
+    <span style="font-size: 13px; color: #3C4842; line-height: 1.55">{{lead}}</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span id="cf-kind" style="font-size: 13.5px; font-weight: 600">1. 어떤 계약입니까?</span>
+    <div role="group" aria-labelledby="cf-kind" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+      <sc-for list="{{kinds}}" as="k" hint-placeholder-count="2">
+        <button type="button" aria-pressed="{{k.pressed}}" onClick="{{k.pick}}" style="font: inherit; font-size: 14px; height: 44px; border-radius: 8px; border: 1px solid {{k.border}}; background: {{k.bg}}; color: #1D2A24; font-weight: {{k.weight}}">{{k.label}}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span id="cf-house" style="font-size: 13.5px; font-weight: 600">2. 어떤 집입니까?</span>
+    <div role="group" aria-labelledby="cf-house" style="display: flex; flex-direction: column; gap: 6px">
+      <sc-for list="{{houses}}" as="h" hint-placeholder-count="2">
+        <button type="button" aria-pressed="{{h.pressed}}" onClick="{{h.pick}}" style="text-align: left; font: inherit; font-size: 14px; min-height: 44px; padding: 10px 12px; border-radius: 8px; border: 1px solid {{h.border}}; background: {{h.bg}}; color: #1D2A24; font-weight: {{h.weight}}">{{h.label}}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+    <div style="display: flex; flex-direction: column; gap: 6px; grid-column: {{depSpan}}">
+      <label for="cf-dep" style="font-size: 13.5px; font-weight: 600">3. 보증금</label>
+      <div style="display: flex; align-items: center; background: #FFFFFF; border: 1px solid #C5CDD8; border-radius: 8px; padding: 0 12px; height: 48px">
+        <input id="cf-dep" inputmode="numeric" value="{{depText}}" onChange="{{onDep}}" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 16px; text-align: right; background: transparent; color: #1D2A24">
+        <span style="font-size: 13px; color: #55605A; margin-left: 6px">만 원</span>
+      </div>
+    </div>
+    <sc-if value="{{isWolse}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <label for="cf-rent" style="font-size: 13.5px; font-weight: 600">4. 월세</label>
+        <div style="display: flex; align-items: center; background: #FFFFFF; border: 1px solid #C5CDD8; border-radius: 8px; padding: 0 12px; height: 48px">
+          <input id="cf-rent" inputmode="numeric" value="{{rentText}}" onChange="{{onRent}}" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 16px; text-align: right; background: transparent; color: #1D2A24">
+          <span style="font-size: 13px; color: #55605A; margin-left: 6px">만 원</span>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{isRefund}}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="cf-paid" style="font-size: 13.5px; font-weight: 600">실제로 낸 중개보수(부가세 포함)</label>
+      <div style="display: flex; align-items: center; background: #FFFFFF; border: 1px solid #C5CDD8; border-radius: 8px; padding: 0 12px; height: 48px">
+        <input id="cf-paid" inputmode="numeric" value="{{paidText}}" onChange="{{onPaid}}" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 16px; text-align: right; background: transparent; color: #1D2A24">
+        <span style="font-size: 13px; color: #55605A; margin-left: 6px">만 원</span>
+      </div>
+    </div>
+  </sc-if>
+
+  <div aria-live="polite" style="background: #FFFFFF; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; border: 1px solid #D9DEE6">
+    <sc-if value="{{isRefund}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 13px; color: #55605A">돌려받을 수 있는 금액</span>
+        <span style="font-size: 28px; font-weight: 600; color: {{tone}}">{{refundText}}</span>
+        <span style="font-size: 13px; line-height: 1.55; color: #3C4842">{{refundNote}}</span>
+      </div>
+    </sc-if>
+    <sc-if value="{{isCap}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 13px; color: #55605A">받을 수 있는 최대 금액(부가세 별도)</span>
+        <span style="font-size: 28px; font-weight: 600; color: {{tone}}">{{capText}}</span>
+        <span style="font-size: 13.5px; line-height: 1.6; color: #3C4842">{{capLine}}</span>
+      </div>
+    </sc-if>
+  </div>
+
+  <div style="border-top: 1px solid #D9DEE6; display: flex; flex-direction: column">
+    <button type="button" aria-expanded="{{howExpanded}}" onClick="{{toggleHow}}" style="font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 10px 0 0; border: 0; background: transparent; color: #1D2A24; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left">
+      <sc-if value="{{howClosed}}" hint-placeholder-val="{{ true }}"><span>계산 방법 보기</span></sc-if>
+      <sc-if value="{{how}}" hint-placeholder-val="{{ false }}"><span>계산 방법 접기</span></sc-if>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink: 0; transform: rotate({{howDeg}}deg)"><path d="M4 6l4 4 4-4" stroke="#55605A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <sc-if value="{{how}}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top: 8px; background: #FFFFFF; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px">
+        <div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #3C4842">거래금액</span><span>{{amountText}}</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #3C4842">상한 요율</span><span>{{rateText}}</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #3C4842">한도액</span><span>{{limitText}}</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #3C4842">상한</span><span>{{capText}}</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #3C4842">부가세 10% 포함</span><span style="font-weight: 600">{{capVatText}}</span></div>
+        </div>
+        <p style="margin: 0; font-size: 12.5px; line-height: 1.6; color: #55605A">{{amountNote}}</p>
+
+        <p style="margin: 0; font-size: 12.5px; line-height: 1.6; color: #55605A">요율: 공인중개사법 시행규칙 제20조와 서울·경기 조례(2026년 11월 확인). 다른 시·도는 조례를 확인하십시오. 부가세는 중개사무소가 일반과세자일 때 붙을 수 있습니다.</p>
+      </div>
+    </sc-if>
+  </div>
+  <div style="border-top: 1px solid #D9DEE6; display: flex; flex-direction: column">
+    <button type="button" aria-expanded="{{whyExpanded}}" onClick="{{toggleWhy}}" style="font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 10px 0 0; border: 0; background: transparent; color: #1D2A24; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left">
+      <sc-if value="{{whyClosed}}" hint-placeholder-val="{{ true }}"><span>판단 근거 보기</span></sc-if>
+      <sc-if value="{{why}}" hint-placeholder-val="{{ false }}"><span>판단 근거 접기</span></sc-if>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink: 0; transform: rotate({{whyDeg}}deg)"><path d="M4 6l4 4 4-4" stroke="#55605A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <sc-if value="{{why}}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top: 8px; background: #FFFFFF; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 12px">
+        <p style="margin: 0; font-size: 12.5px; line-height: 1.6; color: #55605A">법 조문이 아니라 실제 사례와 판례에서 가져온 내용입니다.</p>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">기본값</span>
+          <span style="font-size: 13.5px; line-height: 1.6">한국부동산원 상담사례 C25의 서울 오피스텔, 보증금 5천만 원·월세 40만 원 조건입니다.</span>
+          <span style="font-size: 12px; line-height: 1.5; color: #55605A">출처: 한국부동산원 2025 임대차 상담사례집 72쪽</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">상한을 넘긴 약정</span>
+          <span style="font-size: 13.5px; line-height: 1.6">법정 한도를 넘는 중개보수 약정은 넘는 부분이 무효라서, 이미 냈다면 돌려받을 수 있다고 본 판결입니다.</span>
+          <span style="font-size: 12px; line-height: 1.5; color: #55605A">출처: 대법원 2007. 12. 20. 선고 2005다32159 전원합의체 판결</span>
+        </div>
+        <a href="https://www.reb.or.kr/reb/cm/cntnts/cntntsView.do?mi=10257&amp;cntntsId=1482" target="_blank" rel="noopener" style="font-size: 13.5px; min-height: 44px; display: flex; align-items: center">한국부동산원 상담사례집 원문 보기</a>
+        <a href="https://www.law.go.kr/LSW//precInfoP.do?precSeq=126157" target="_blank" rel="noopener" style="font-size: 13.5px; min-height: 44px; display: flex; align-items: center">판결 전문 보기</a>
+      </div>
+    </sc-if>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tone":{"editor":"color","default":"#2D5F6E"},"mode":{"editor":"enum","options":["cap","refund"],"default":"cap"},"$preview":{"width":320,"height":1340}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { more: '', kind: 'wolse', house: 'office', dep: 5000, rent: 40, paid: 0 };
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var tone = this.props.tone ?? '#2D5F6E';
+    var refund = (this.props.mode ?? 'cap') === 'refund';
+    var num = function (e) { return parseInt(String(e.target.value).replace(/[^0-9]/g, ''), 10) || 0; };
+    var comma = function (v) { return Number(v).toLocaleString('ko-KR'); };
+    var won = function (manwon) {
+      var v = Math.round(manwon * 10000 / 100) * 100;
+      if (v <= 0) return '0원';
+      var eok = Math.floor(v / 100000000);
+      var man = Math.floor((v % 100000000) / 10000);
+      var rest = v % 10000;
+      var out = '';
+      if (eok) out += eok + '억 ';
+      if (man) out += comma(man) + '만 ';
+      if (rest) return out + comma(rest) + '원';
+      return out.trim() + ' 원';
+    };
+    var pill = function (on) { return { bg: on ? '#E8EEF6' : '#FFFFFF', border: on ? tone : '#C5CDD8', weight: on ? '600' : '400', pressed: on ? 'true' : 'false' }; };
+    var kinds = [{ id: 'jeonse', label: '전세' }, { id: 'wolse', label: '월세' }].map(function (k) {
+      var p = pill(k.id === s.kind); p.label = k.label; p.pick = function () { self.setState({ kind: k.id }); }; return p;
+    });
+    var houses = [{ id: 'house', label: '주택(원룸·빌라·아파트)' }, { id: 'office', label: '주거용 오피스텔(85㎡ 이하, 부엌·화장실 갖춤)' }].map(function (h) {
+      var p = pill(h.id === s.house); p.label = h.label; p.pick = function () { self.setState({ house: h.id }); }; return p;
+    });
+    var wolse = s.kind === 'wolse';
+    var amount = s.dep, amountNote = '전세는 보증금이 거래금액입니다.';
+    if (wolse) {
+      amount = s.dep + s.rent * 100;
+      amountNote = '월세는 보증금 + 월세 × 100으로 거래금액을 셉니다.';
+      if (amount < 5000) { amount = s.dep + s.rent * 70; amountNote = '보증금 + 월세 × 100이 5천만 원보다 적어, 월세 × 70으로 다시 셌습니다.'; }
+    }
+    var rate, limit = null;
+    if (s.house === 'office') { rate = 0.004; }
+    else if (amount < 5000) { rate = 0.005; limit = 20; }
+    else if (amount < 10000) { rate = 0.004; limit = 30; }
+    else if (amount < 60000) { rate = 0.003; }
+    else if (amount < 120000) { rate = 0.004; }
+    else if (amount < 150000) { rate = 0.005; }
+    else { rate = 0.006; }
+    var cap = amount * rate;
+    if (limit !== null) cap = Math.min(cap, limit);
+    var capVat = cap * 1.1;
+    var over = s.paid - capVat;
+    var limitHit = limit !== null && amount * rate > limit;
+    return {
+      how: s.more === 'how', howClosed: s.more !== 'how', howExpanded: s.more === 'how' ? 'true' : 'false', howDeg: s.more === 'how' ? 180 : 0,
+      toggleHow: function () { self.setState({ more: s.more === 'how' ? '' : 'how' }); },
+      why: s.more === 'why', whyClosed: s.more !== 'why', whyExpanded: s.more === 'why' ? 'true' : 'false', whyDeg: s.more === 'why' ? 180 : 0,
+      toggleWhy: function () { self.setState({ more: s.more === 'why' ? '' : 'why' }); },
+      tone: tone, kinds: kinds, houses: houses,
+      isWolse: wolse, depSpan: wolse ? 'auto' : 'span 2',
+      isRefund: refund, isCap: !refund,
+      title: refund ? '더 낸 중개보수 계산' : '중개보수 상한 계산',
+      lead: refund ? '상한을 넘겨 낸 돈이 있는지 계약 조건과 낸 금액으로 확인해 보십시오.' : '계약 조건을 넣으면 중개사무소가 받을 수 있는 최대 금액이 나옵니다. 이 안에서 깎을 수 있습니다.',
+      depText: comma(s.dep), rentText: comma(s.rent), paidText: comma(s.paid),
+      amountText: won(amount), rateText: (rate * 100).toFixed(1) + '%', limitText: limit === null ? '없음' : won(limit),
+      capText: won(cap), capVatText: won(capVat), amountNote: amountNote,
+      capLine: '거래금액 ' + won(amount) + ' × 상한 요율 ' + (rate * 100).toFixed(1) + '%' + (limitHit ? ', 한도 ' + won(limit) + ' 적용' : '') + '. 부가세를 더하면 ' + won(capVat) + '입니다.',
+      refundText: s.paid > 0 ? (over > 0 ? won(over) : '0원') : '낸 금액을 넣으십시오',
+      refundNote: s.paid > 0 ? (over > 0 ? '부가세를 포함한 상한 ' + won(capVat) + '보다 더 냈습니다. 넘는 부분은 돌려 달라고 하실 수 있습니다.' : '부가세를 포함한 상한 ' + won(capVat) + ' 안에서 낸 금액입니다.') : '부가세를 포함해 실제로 낸 금액을 넣어 주십시오.',
+      onDep: function (e) { self.setState({ dep: num(e) }); },
+      onRent: function (e) { self.setState({ rent: num(e) }); },
+      onPaid: function (e) { self.setState({ paid: num(e) }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

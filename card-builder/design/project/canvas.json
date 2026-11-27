@@ -1,0 +1,1002 @@
+{
+ "attachments": {},
+ "boards": {
+  "Artboard-0ch2.dc.html": {
+   "h": 600,
+   "handmade": true,
+   "page": "page-2gubdc",
+   "title": "Artboard 1",
+   "w": 800,
+   "x": 0,
+   "y": 0
+  },
+  "Calc.dc.html": {
+   "h": 2000,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "B-5. 보증금 안전 계산기",
+   "w": 390,
+   "x": 1410,
+   "y": 1290
+  },
+  "CalcDate.dc.html": {
+   "h": 2380,
+   "is_interactive": true,
+   "radius": 12,
+   "title": "계산기 부품. 계약 날짜",
+   "w": 320,
+   "x": 2270,
+   "y": 3450
+  },
+  "CalcDouble.dc.html": {
+   "h": 1310,
+   "is_interactive": true,
+   "radius": 12,
+   "title": "계산기 부품. 계약금 배액",
+   "w": 320,
+   "x": 3070,
+   "y": 3450
+  },
+  "CalcFee.dc.html": {
+   "h": 1340,
+   "is_interactive": true,
+   "radius": 12,
+   "title": "계산기 부품. 중개보수",
+   "w": 320,
+   "x": 2670,
+   "y": 3450
+  },
+  "CalcLate.dc.html": {
+   "h": 1410,
+   "is_interactive": true,
+   "radius": 12,
+   "title": "계산기 부품. 지연이자",
+   "w": 320,
+   "x": 3870,
+   "y": 3450
+  },
+  "CalcRaise.dc.html": {
+   "h": 1200,
+   "is_interactive": true,
+   "radius": 12,
+   "title": "계산기 부품. 갱신 인상 5%",
+   "w": 320,
+   "x": 3470,
+   "y": 3450
+  },
+  "Card01.dc.html": {
+   "h": 1380,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 1. 납세증명서 요구",
+   "w": 390,
+   "x": 0,
+   "y": 7900
+  },
+  "Card02.dc.html": {
+   "h": 3470,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 2. 선순위 보증금 열람",
+   "w": 390,
+   "x": 470,
+   "y": 7900
+  },
+  "Card03.dc.html": {
+   "h": 1380,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 3. 미납 국세 열람",
+   "w": 390,
+   "x": 940,
+   "y": 7900
+  },
+  "Card04.dc.html": {
+   "h": 900,
+   "radius": 28,
+   "title": "권리 카드 4. 미납 지방세 열람",
+   "w": 390,
+   "x": 1410,
+   "y": 7900
+  },
+  "Card05.dc.html": {
+   "h": 3800,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 5. 잔금 날 대출 순위",
+   "w": 390,
+   "x": 1880,
+   "y": 7900
+  },
+  "Card06.dc.html": {
+   "h": 2590,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 6. 신탁 등기",
+   "w": 390,
+   "x": 2350,
+   "y": 7900
+  },
+  "Card07.dc.html": {
+   "h": 2590,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 7. 근린생활시설",
+   "w": 390,
+   "x": 2820,
+   "y": 7900
+  },
+  "Card08.dc.html": {
+   "h": 2670,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 8. 위반건축물",
+   "w": 390,
+   "x": 3290,
+   "y": 7900
+  },
+  "Card09.dc.html": {
+   "h": 3950,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 9. 소액임차인 최우선변제",
+   "w": 390,
+   "x": 3760,
+   "y": 7900
+  },
+  "Card10.dc.html": {
+   "h": 3640,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 10. 보증보험 가입 가능",
+   "w": 390,
+   "x": 0,
+   "y": 11970
+  },
+  "Card11.dc.html": {
+   "h": 3720,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 11. 원룸 건물 선순위",
+   "w": 390,
+   "x": 470,
+   "y": 11970
+  },
+  "Card12.dc.html": {
+   "h": 1860,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 12. 확인·설명서",
+   "w": 390,
+   "x": 940,
+   "y": 11970
+  },
+  "Card13.dc.html": {
+   "h": 1690,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 13. 중개사 보증 보상",
+   "w": 390,
+   "x": 1410,
+   "y": 11970
+  },
+  "Card14.dc.html": {
+   "h": 2780,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 14. 대리인 계약",
+   "w": 390,
+   "x": 1880,
+   "y": 11970
+  },
+  "Card15.dc.html": {
+   "h": 2990,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 15. 청년 보증료 지원",
+   "w": 390,
+   "x": 2350,
+   "y": 11970
+  },
+  "Card16.dc.html": {
+   "h": 2820,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 16. 중개보수 협의",
+   "w": 390,
+   "x": 0,
+   "y": 16190
+  },
+  "Card17.dc.html": {
+   "h": 2650,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 17. 초과 중개보수 반환",
+   "w": 390,
+   "x": 470,
+   "y": 16190
+  },
+  "Card18.dc.html": {
+   "h": 3260,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 18. 계약금 배액",
+   "w": 390,
+   "x": 940,
+   "y": 16190
+  },
+  "Card19.dc.html": {
+   "h": 4020,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 19. 신고하면 확정일자",
+   "w": 390,
+   "x": 1410,
+   "y": 16190
+  },
+  "Card20.dc.html": {
+   "h": 4020,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 20. 신고 과태료",
+   "w": 390,
+   "x": 1880,
+   "y": 16190
+  },
+  "Card21.dc.html": {
+   "h": 1650,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 21. 인터넷 확정일자",
+   "w": 390,
+   "x": 2350,
+   "y": 16190
+  },
+  "Card22.dc.html": {
+   "h": 1300,
+   "radius": 28,
+   "title": "권리 카드 22. 전월세 전환율",
+   "w": 390,
+   "x": 2820,
+   "y": 16190
+  },
+  "Card23.dc.html": {
+   "h": 3800,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 23. 잔금 날 전입·확정일자",
+   "w": 390,
+   "x": 3290,
+   "y": 16190
+  },
+  "Card24.dc.html": {
+   "h": 4130,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 24. 1년 계약도 2년",
+   "w": 390,
+   "x": 0,
+   "y": 20710
+  },
+  "Card25.dc.html": {
+   "h": 3960,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 25. 짧은 계약 그대로 끝내기",
+   "w": 390,
+   "x": 470,
+   "y": 20710
+  },
+  "Card26.dc.html": {
+   "h": 4370,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 26. 계약갱신요구권",
+   "w": 390,
+   "x": 940,
+   "y": 20710
+  },
+  "Card27.dc.html": {
+   "h": 3760,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 27. 갱신 요구 기간",
+   "w": 390,
+   "x": 1410,
+   "y": 20710
+  },
+  "Card28.dc.html": {
+   "h": 3170,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 28. 갱신 인상 5%",
+   "w": 390,
+   "x": 1880,
+   "y": 20710
+  },
+  "Card29.dc.html": {
+   "h": 3980,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 29. 묵시적 갱신",
+   "w": 390,
+   "x": 2350,
+   "y": 20710
+  },
+  "Card30.dc.html": {
+   "h": 4550,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 30. 3개월 전 해지",
+   "w": 390,
+   "x": 2820,
+   "y": 20710
+  },
+  "Card31.dc.html": {
+   "h": 2010,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 31. 해지 때 중개보수",
+   "w": 390,
+   "x": 3290,
+   "y": 20710
+  },
+  "Card32.dc.html": {
+   "h": 1370,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 32. 증액분 확정일자",
+   "w": 390,
+   "x": 3760,
+   "y": 20710
+  },
+  "Card33.dc.html": {
+   "h": 1680,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 33. 집주인 바뀌어도 유지",
+   "w": 390,
+   "x": 0,
+   "y": 25380
+  },
+  "Card34.dc.html": {
+   "h": 2020,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 34. 큰 수리는 집주인",
+   "w": 390,
+   "x": 470,
+   "y": 25380
+  },
+  "Card35.dc.html": {
+   "h": 1580,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 35. 월세 감액 청구",
+   "w": 390,
+   "x": 940,
+   "y": 25380
+  },
+  "Card36.dc.html": {
+   "h": 1360,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 36. 집주인 무단 출입",
+   "w": 390,
+   "x": 1410,
+   "y": 25380
+  },
+  "Card37.dc.html": {
+   "h": 2870,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 37. 월세 2회 연체",
+   "w": 390,
+   "x": 1880,
+   "y": 25380
+  },
+  "Card38.dc.html": {
+   "h": 3260,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 38. 월세 세액공제",
+   "w": 390,
+   "x": 2350,
+   "y": 25380
+  },
+  "Card39.dc.html": {
+   "h": 3530,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 39. 놓친 세액공제 환급",
+   "w": 390,
+   "x": 2820,
+   "y": 25380
+  },
+  "Card40.dc.html": {
+   "h": 1270,
+   "radius": 28,
+   "title": "권리 카드 40. 전세대출 소득공제",
+   "w": 390,
+   "x": 3290,
+   "y": 25380
+  },
+  "Card42.dc.html": {
+   "h": 1250,
+   "radius": 28,
+   "title": "권리 카드 42. 관리비 예치금",
+   "w": 390,
+   "x": 0,
+   "y": 29410
+  },
+  "Card43.dc.html": {
+   "h": 1970,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 43. 보증금과 집 비우기는 동시에",
+   "w": 390,
+   "x": 470,
+   "y": 29410
+  },
+  "Card44.dc.html": {
+   "h": 1550,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 44. 전입 옮기기 전 임차권등기",
+   "w": 390,
+   "x": 940,
+   "y": 29410
+  },
+  "Card45.dc.html": {
+   "h": 1600,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 45. 송달 전 임차권등기",
+   "w": 390,
+   "x": 1410,
+   "y": 29410
+  },
+  "Card46.dc.html": {
+   "h": 3090,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 46. 임차권등기 비용",
+   "w": 390,
+   "x": 1880,
+   "y": 29410
+  },
+  "Card48.dc.html": {
+   "h": 3030,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 48. 지연이자",
+   "w": 390,
+   "x": 2350,
+   "y": 29410
+  },
+  "Card49.dc.html": {
+   "h": 3770,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 49. 보증보험 종료 통지",
+   "w": 390,
+   "x": 2820,
+   "y": 29410
+  },
+  "Card51.dc.html": {
+   "h": 1640,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 51. 실거주 확인 열람",
+   "w": 390,
+   "x": 0,
+   "y": 33680
+  },
+  "Card52.dc.html": {
+   "h": 1330,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 52. 분쟁조정위원회",
+   "w": 390,
+   "x": 470,
+   "y": 33680
+  },
+  "Card53.dc.html": {
+   "h": 1360,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 53. 법률구조공단 상담",
+   "w": 390,
+   "x": 940,
+   "y": 33680
+  },
+  "Card54.dc.html": {
+   "h": 1290,
+   "radius": 28,
+   "title": "권리 카드 54. 지급명령",
+   "w": 390,
+   "x": 1410,
+   "y": 33680
+  },
+  "Card55.dc.html": {
+   "h": 1330,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 55. 소액사건",
+   "w": 390,
+   "x": 1880,
+   "y": 33680
+  },
+  "Card56.dc.html": {
+   "h": 1360,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 56. 배당요구",
+   "w": 390,
+   "x": 2350,
+   "y": 33680
+  },
+  "Card57.dc.html": {
+   "h": 1370,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 57. 대항력",
+   "w": 390,
+   "x": 2820,
+   "y": 33680
+  },
+  "Card58.dc.html": {
+   "h": 1390,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 58. 세금보다 보증금 먼저",
+   "w": 390,
+   "x": 3290,
+   "y": 33680
+  },
+  "Card59.dc.html": {
+   "h": 3470,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 59. 피해자 우선매수권",
+   "w": 390,
+   "x": 3760,
+   "y": 33680
+  },
+  "Card60.dc.html": {
+   "h": 3220,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 60. 피해자 지원",
+   "w": 390,
+   "x": 0,
+   "y": 37270
+  },
+  "Card61.dc.html": {
+   "h": 3930,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 61. 청년월세",
+   "w": 390,
+   "x": 0,
+   "y": 41020
+  },
+  "Card62.dc.html": {
+   "h": 3500,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 62. 주거급여",
+   "w": 390,
+   "x": 470,
+   "y": 41020
+  },
+  "Card63.dc.html": {
+   "h": 1600,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 63. 지역 주거 지원",
+   "w": 390,
+   "x": 940,
+   "y": 41020
+  },
+  "Card64.dc.html": {
+   "h": 3370,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 64. 정책 전세대출",
+   "w": 390,
+   "x": 1410,
+   "y": 41020
+  },
+  "Card65.dc.html": {
+   "h": 3250,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 65. 보증금 3분의 1 보장",
+   "w": 390,
+   "x": 470,
+   "y": 37270
+  },
+  "CardDamage.dc.html": {
+   "h": 3330,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드. 실거주 손해배상",
+   "w": 390,
+   "x": 940,
+   "y": 3450
+  },
+  "CardMaint.dc.html": {
+   "h": 2850,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드. 장기수선충당금",
+   "w": 390,
+   "x": 470,
+   "y": 3450
+  },
+  "CardRestore.dc.html": {
+   "h": 4060,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 1순위. 원상복구",
+   "w": 390,
+   "x": 1410,
+   "y": 3450
+  },
+  "Cards.dc.html": {
+   "h": 1660,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "권리 카드 목록",
+   "w": 390,
+   "x": 0,
+   "y": 3450
+  },
+  "Ledger.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "시안 C. 통장 목록",
+   "w": 390,
+   "x": 940,
+   "y": 0
+  },
+  "Main.dc.html": {
+   "h": 844,
+   "radius": 28,
+   "title": "시안 A. 검색 한 줄",
+   "w": 390,
+   "x": 0,
+   "y": 0
+  },
+  "Result.dc.html": {
+   "h": 1620,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "B-4. 계산기 안내",
+   "w": 390,
+   "x": 940,
+   "y": 1290
+  },
+  "Steps.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "시안 B. 세 번의 질문",
+   "w": 390,
+   "x": 470,
+   "y": 0
+  },
+  "Steps2.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "B-2. 두 번째 질문",
+   "w": 390,
+   "x": 0,
+   "y": 1290
+  },
+  "Steps3.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "radius": 28,
+   "title": "B-3. 세 번째 질문",
+   "w": 390,
+   "x": 470,
+   "y": 1290
+  },
+  "CalcPriority.dc.html": {
+   "h": 2000,
+   "is_interactive": true,
+   "radius": 12,
+   "title": "계산기 부품. 최우선변제",
+   "w": 320,
+   "x": 4270,
+   "y": 3450
+  },
+  "CalcSenior.dc.html": {
+   "h": 2010,
+   "is_interactive": true,
+   "radius": 12,
+   "title": "계산기 부품. 선순위 보증금",
+   "w": 320,
+   "x": 4670,
+   "y": 3450
+  },
+  "CalcRentTax.dc.html": {
+   "h": 1900,
+   "is_interactive": true,
+   "radius": 12,
+   "title": "계산기 부품. 월세 세액공제",
+   "w": 320,
+   "x": 5070,
+   "y": 3450
+  },
+  "CalcGuarantee.dc.html": {
+   "h": 1610,
+   "is_interactive": true,
+   "radius": 12,
+   "title": "계산기 부품. 전세보증료 지원",
+   "w": 320,
+   "x": 5470,
+   "y": 3450
+  },
+  "CalcArrears.dc.html": {
+   "h": 1320,
+   "is_interactive": true,
+   "radius": 12,
+   "title": "계산기 부품. 월세 연체",
+   "w": 320,
+   "x": 5870,
+   "y": 3450
+  },
+  "CalcLeaseReg.dc.html": {
+   "h": 1340,
+   "is_interactive": true,
+   "radius": 12,
+   "title": "계산기 부품. 임차권등기 비용",
+   "w": 320,
+   "x": 6270,
+   "y": 3450
+  },
+  "CalcYouth.dc.html": {
+   "h": 2330,
+   "is_interactive": true,
+   "radius": 12,
+   "title": "계산기 부품. 청년월세 자격",
+   "w": 320,
+   "x": 6670,
+   "y": 3450
+  },
+  "CalcBenefit.dc.html": {
+   "h": 2070,
+   "is_interactive": true,
+   "radius": 12,
+   "title": "계산기 부품. 주거급여",
+   "w": 320,
+   "x": 7070,
+   "y": 3450
+  },
+  "CalcLoan.dc.html": {
+   "h": 2010,
+   "is_interactive": true,
+   "radius": 12,
+   "title": "계산기 부품. 버팀목 전세대출",
+   "w": 320,
+   "x": 7470,
+   "y": 3450
+  },
+  "CalcFraud.dc.html": {
+   "h": 1880,
+   "is_interactive": true,
+   "radius": 12,
+   "title": "계산기 부품. 전세사기 피해자",
+   "w": 320,
+   "x": 7870,
+   "y": 3450
+  },
+  "CheckDocs.dc.html": {
+   "h": 1200,
+   "is_interactive": true,
+   "radius": 12,
+   "title": "점검표 부품. 서류 확인",
+   "w": 320,
+   "x": 8270,
+   "y": 3450
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-11-23T04:02:00Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "view": "canvas"
+ },
+ "notes": {
+  "calcParts": {
+   "kind": "title1",
+   "maxW": 6320,
+   "text": "계산기·점검표 부품 16종",
+   "w": 240,
+   "x": 2270,
+   "y": 3200
+  },
+  "cardsEnd": {
+   "kind": "title1",
+   "maxW": 3210,
+   "text": "이사·계약 끝 권리 카드 7장",
+   "w": 240,
+   "x": 0,
+   "y": 29160
+  },
+  "cardsLive": {
+   "kind": "title1",
+   "maxW": 4150,
+   "text": "살면서 권리 카드 17장",
+   "w": 240,
+   "x": 0,
+   "y": 20460
+  },
+  "cardsPre": {
+   "kind": "title1",
+   "maxW": 4150,
+   "text": "계약 전 권리 카드 15장",
+   "w": 240,
+   "x": 0,
+   "y": 7650
+  },
+  "cardsSign": {
+   "kind": "title1",
+   "maxW": 3680,
+   "text": "계약할 때 권리 카드 8장",
+   "w": 240,
+   "x": 0,
+   "y": 15940
+  },
+  "cardsSupport": {
+   "kind": "title1",
+   "maxW": 1800,
+   "text": "지원·혜택 권리 카드 4장",
+   "w": 240,
+   "x": 0,
+   "y": 40770
+  },
+  "cardsTrouble": {
+   "kind": "title1",
+   "maxW": 4150,
+   "text": "문제가 생겼을 때 권리 카드 11장",
+   "w": 240,
+   "x": 0,
+   "y": 33430
+  },
+  "heading": {
+   "kind": "title1",
+   "maxW": 1330,
+   "text": "첫 화면 시안 세 가지",
+   "w": 240,
+   "x": 0,
+   "y": -260
+  },
+  "headingB": {
+   "kind": "title1",
+   "maxW": 1800,
+   "text": "시안 B 이어지는 화면",
+   "w": 240,
+   "x": 0,
+   "y": 1030
+  },
+  "headingC": {
+   "kind": "title1",
+   "maxW": 1800,
+   "text": "권리 카드",
+   "w": 240,
+   "x": 0,
+   "y": 3200
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Steps.dc.html",
+  "Ledger.dc.html",
+  "Steps2.dc.html",
+  "Steps3.dc.html",
+  "Result.dc.html",
+  "Calc.dc.html",
+  "Cards.dc.html",
+  "CardMaint.dc.html",
+  "CardDamage.dc.html",
+  "Artboard-0ch2.dc.html",
+  "CardRestore.dc.html",
+  "Card01.dc.html",
+  "Card02.dc.html",
+  "Card03.dc.html",
+  "Card04.dc.html",
+  "Card05.dc.html",
+  "Card06.dc.html",
+  "Card07.dc.html",
+  "Card08.dc.html",
+  "Card09.dc.html",
+  "Card10.dc.html",
+  "Card11.dc.html",
+  "Card12.dc.html",
+  "Card13.dc.html",
+  "Card14.dc.html",
+  "Card15.dc.html",
+  "Card16.dc.html",
+  "Card17.dc.html",
+  "Card18.dc.html",
+  "Card19.dc.html",
+  "Card20.dc.html",
+  "Card21.dc.html",
+  "Card22.dc.html",
+  "Card23.dc.html",
+  "Card24.dc.html",
+  "Card25.dc.html",
+  "Card26.dc.html",
+  "Card27.dc.html",
+  "Card28.dc.html",
+  "Card29.dc.html",
+  "Card30.dc.html",
+  "Card31.dc.html",
+  "Card32.dc.html",
+  "Card33.dc.html",
+  "Card34.dc.html",
+  "Card35.dc.html",
+  "Card36.dc.html",
+  "Card37.dc.html",
+  "Card38.dc.html",
+  "Card39.dc.html",
+  "Card40.dc.html",
+  "Card42.dc.html",
+  "Card43.dc.html",
+  "Card44.dc.html",
+  "Card45.dc.html",
+  "Card46.dc.html",
+  "Card48.dc.html",
+  "Card49.dc.html",
+  "Card51.dc.html",
+  "Card52.dc.html",
+  "Card53.dc.html",
+  "Card54.dc.html",
+  "Card55.dc.html",
+  "Card56.dc.html",
+  "Card57.dc.html",
+  "Card58.dc.html",
+  "Card59.dc.html",
+  "Card60.dc.html",
+  "Card65.dc.html",
+  "Card61.dc.html",
+  "Card62.dc.html",
+  "Card63.dc.html",
+  "Card64.dc.html",
+  "CalcDate.dc.html",
+  "CalcFee.dc.html",
+  "CalcDouble.dc.html",
+  "CalcRaise.dc.html",
+  "CalcLate.dc.html",
+  "CalcPriority.dc.html",
+  "CalcSenior.dc.html",
+  "CalcRentTax.dc.html",
+  "CalcGuarantee.dc.html",
+  "CalcArrears.dc.html",
+  "CalcLeaseReg.dc.html",
+  "CalcYouth.dc.html",
+  "CalcBenefit.dc.html",
+  "CalcLoan.dc.html",
+  "CalcFraud.dc.html",
+  "CheckDocs.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "page-1",
+   "name": "Page 1"
+  },
+  {
+   "id": "page-2gubdc",
+   "name": "Page 2"
+  }
+ ],
+ "title": "부동산 계약 계산기 첫 화면 시안",
+ "v": 3
+}

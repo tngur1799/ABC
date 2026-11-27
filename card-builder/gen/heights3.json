@@ -1,0 +1,14 @@
+{
+ "CalcGuarantee": 1610,
+ "CalcArrears": 1320,
+ "CalcLeaseReg": 1340,
+ "CalcYouth": 2330,
+ "CalcBenefit": 2070,
+ "CalcLoan": 2010,
+ "CalcFraud-check": 1880,
+ "CalcFraud-min": 1930,
+ "CheckDocs-trust": 1200,
+ "CheckDocs-neighborhood": 1220,
+ "CheckDocs-violation": 1240,
+ "CheckDocs-agent": 1370
+}

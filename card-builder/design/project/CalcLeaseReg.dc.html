@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>계산기. 임차권등기 비용</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F3C68}a:hover{color:#14233A}
+</style>
+</helmet>
+<section aria-labelledby="cl-h" style="width: 100%; box-sizing: border-box; background: #F2F5F9; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 14px; font-family: 'IBM Plex Sans KR', sans-serif; color: #1D2A24">
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <h2 id="cl-h" style="margin: 0; font-size: 15px; font-weight: 600">집주인에게 청구할 임차권등기 비용</h2>
+    <span style="font-size: 13px; color: #3C4842; line-height: 1.55">임차권등기명령을 신청하고 등기하는 데 든 돈은 집주인에게 청구할 수 있습니다.</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span id="cl-way" style="font-size: 13.5px; font-weight: 600">1. 어떻게 신청하십니까?</span>
+    <div role="group" aria-labelledby="cl-way" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+      <sc-for list="{{ways}}" as="p" hint-placeholder-count="2">
+        <button type="button" aria-pressed="{{p.pressed}}" onClick="{{p.pick}}" style="font: inherit; font-size: 14px; line-height: 1.4; min-height: 44px; padding: 8px; border-radius: 8px; border: 1px solid {{p.border}}; background: {{p.bg}}; color: #1D2A24; font-weight: {{p.weight}}">{{p.label}}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="cl-own" style="font-size: 13.5px; font-weight: 600">2. 집주인 수</label>
+      <div style="display: flex; align-items: center; background: #FFFFFF; border: 1px solid #C5CDD8; border-radius: 8px; padding: 0 12px; height: 48px">
+        <input id="cl-own" inputmode="numeric" value="{{ownText}}" onChange="{{onOwn}}" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 16px; text-align: right; background: transparent; color: #1D2A24">
+        <span style="font-size: 13px; color: #55605A; margin-left: 6px">명</span>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="cl-etc" style="font-size: 13.5px; font-weight: 600">3. 서류 발급비 등 그 밖에 든 돈</label>
+      <div style="display: flex; align-items: center; background: #FFFFFF; border: 1px solid #C5CDD8; border-radius: 8px; padding: 0 12px; height: 48px">
+        <input id="cl-etc" inputmode="numeric" value="{{etcText}}" onChange="{{onEtc}}" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 16px; text-align: right; background: transparent; color: #1D2A24">
+        <span style="font-size: 13px; color: #55605A; margin-left: 6px">원</span>
+      </div>
+    </div>
+  </div>
+
+  <div aria-live="polite" style="background: #FFFFFF; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px; border: 1px solid #D9DEE6">
+    <span style="font-size: 13px; color: #55605A">{{resultLabel}}</span>
+    <span style="font-size: 28px; font-weight: 600; line-height: 1.3; color: {{resultColor}}">{{resultText}}</span>
+    <span style="font-size: 13.5px; line-height: 1.6">{{resultLine}}</span>
+  </div>
+
+  <div style="border-top: 1px solid #D9DEE6; display: flex; flex-direction: column">
+    <button type="button" aria-expanded="{{howExpanded}}" onClick="{{toggleHow}}" style="font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 10px 0 0; border: 0; background: transparent; color: #1D2A24; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left">
+      <sc-if value="{{howClosed}}" hint-placeholder-val="{{ true }}"><span>계산 방법 보기</span></sc-if>
+      <sc-if value="{{how}}" hint-placeholder-val="{{ false }}"><span>계산 방법 접기</span></sc-if>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink: 0; transform: rotate({{howDeg}}deg)"><path d="M4 6l4 4 4-4" stroke="#55605A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <sc-if value="{{how}}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top: 8px; background: #FFFFFF; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px">
+        <sc-for list="{{howRows}}" as="h" hint-placeholder-count="6">
+        <div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #3C4842">{{h.label}}</span><span style="text-align: right; font-weight: {{h.weight}}; color: {{h.color}}">{{h.value}}</span></div>
+        </sc-for>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">근거</span>
+        <span style="font-size: 13.5px; line-height: 1.6">임차권등기명령을 신청하고 등기하는 데 든 비용은 집주인에게 청구할 수 있습니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">근거: 주택임대차보호법 제3조의3 제8항</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">송달료</span>
+        <span style="font-size: 13.5px; line-height: 1.6">당사자 한 사람마다 3회분을 미리 냅니다. 1회분은 2026년 7월부터 5,640원입니다. 전자소송으로 내면 인지대가 2,000원에서 1,800원으로 줄어듭니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">근거: 매일신문 2026.10.11 보도</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">넣지 않은 돈</span>
+        <span style="font-size: 13.5px; line-height: 1.6">법무사·변호사에게 맡긴 보수는 넣지 않았습니다. 변호사 비용은 법이 정한 등기 비용이 아니어서 소송비용 확정 절차를 따로 거쳐야 한다고 보도됐습니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">근거: 매일신문 2026.10.11 보도</span>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+  <div style="border-top: 1px solid #D9DEE6; display: flex; flex-direction: column">
+    <button type="button" aria-expanded="{{whyExpanded}}" onClick="{{toggleWhy}}" style="font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 10px 0 0; border: 0; background: transparent; color: #1D2A24; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left">
+      <sc-if value="{{whyClosed}}" hint-placeholder-val="{{ true }}"><span>판단 근거 보기</span></sc-if>
+      <sc-if value="{{why}}" hint-placeholder-val="{{ false }}"><span>판단 근거 접기</span></sc-if>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink: 0; transform: rotate({{whyDeg}}deg)"><path d="M4 6l4 4 4-4" stroke="#55605A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <sc-if value="{{why}}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top: 8px; background: #FFFFFF; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 12px">
+        <p style="margin: 0; font-size: 12.5px; line-height: 1.6; color: #55605A">법 조문이 아니라 실제 판례와 사례에서 가져온 내용입니다.</p>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">확정 절차 없이 청구·상계</span>
+        <span style="font-size: 13.5px; line-height: 1.6">판례 J04에서 대법원은 세입자가 쓴 임차권등기명령 신청·촉탁 등기 비용 15만 3,000원을 소송비용 확정 절차 없이 민사소송이나 상계로 청구할 수 있다고 보고, 이를 받아들이지 않은 1·2심을 깼습니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">출처: 대법원 2025. 4. 24. 선고 2024다221455 판결(법률신문 보도)</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">집주인이 피해도 등기</span>
+        <span style="font-size: 13.5px; line-height: 1.6">보도 사례 G07처럼 예전에는 집주인이 송달을 피하면 등기를 못 했지만, 2023년 7월 19일부터는 등기명령만 받으면 바로 등기할 수 있습니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">출처: 법무부 보도자료 2023.6.21</span>
+        </div>
+        <a href="https://www.lawtimes.co.kr/news/articleView.html?idxno=208170" target="_blank" rel="noopener" style="font-size: 13.5px; min-height: 44px; display: flex; align-items: center">판례 J04 기사 원문 보기</a>
+        <a href="https://www.moj.go.kr/bbs/moj/182/455395/download.do" target="_blank" rel="noopener" style="font-size: 13.5px; min-height: 44px; display: flex; align-items: center">보도 사례 G07 원문 보기</a>
+      </div>
+    </sc-if>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tone":{"editor":"color","default":"#1F3C68"},"$preview":{"width":320,"height":1340}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var mode = String(props.mode ?? '');
+    this.state = { more: '', way: 'e', own: 1, etc: 0 };
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var tone = this.props.tone ?? '#1F3C68';
+    var mode = String(this.props.mode ?? '');
+    var num = function (e) { return parseInt(String(e.target.value).replace(/[^0-9]/g, ''), 10) || 0; };
+    var comma = function (v) { return Number(v).toLocaleString('ko-KR'); };
+    var fmt = function (v) {
+      v = Math.round(v);
+      if (v <= 0) return '0원';
+      var eok = Math.floor(v / 100000000), man = Math.floor((v % 100000000) / 10000), rest = v % 10000;
+      var out = (eok ? eok + '억 ' : '') + (man ? comma(man) + '만 ' : '');
+      return rest ? out + comma(rest) + '원' : out.trim() + ' 원';
+    };
+    var won = function (manwon) { return fmt(Math.round(manwon * 10000 / 100) * 100); };
+    var pick = function (opts, cur, key) {
+      return opts.map(function (o) {
+        var on = o[0] === cur;
+        return { label: o[1], pressed: on ? 'true' : 'false', bg: on ? '#E8EEF6' : '#FFFFFF', border: on ? tone : '#C5CDD8', weight: on ? '600' : '400',
+          pick: function () { var x = {}; x[key] = o[0]; self.setState(x); } };
+      });
+    };
+    var checks = function (items, key) {
+      return items.map(function (label, i) {
+        var on = !!s[key][i];
+        return { label: label, pressed: on ? 'true' : 'false', bg: on ? tone : '#FFFFFF', border: on ? tone : '#8D97A6',
+          pick: function () { var arr = s[key].slice(); arr[i] = !on; var x = {}; x[key] = arr; self.setState(x); } };
+      });
+    };
+    var row = function (label, value, bold) { return { label: label, value: value, weight: bold ? '600' : '400', color: '#1D2A24' }; };
+    var WAYS = [['e', '전자소송'], ['paper', '법원 방문(서면)']];
+    var owners = Math.max(1, s.own);
+    var stamp = s.way === 'e' ? 1800 : 2000;
+    var post = 5640 * 3 * (1 + owners);
+    var tax = 7200, reg = 3000;
+    var total = stamp + post + tax + reg + s.etc;
+    var howRows = [row('인지대', fmt(stamp)), row('송달료(5,640원 × ' + (3 * (1 + owners)) + '회분)', fmt(post)), row('등록면허세·지방교육세', fmt(tax)),
+                   row('등기신청수수료', fmt(reg)), row('그 밖에 든 돈', fmt(s.etc)), row('합계', fmt(total), true)];
+    return {
+      how: s.more === 'how', howClosed: s.more !== 'how', howExpanded: s.more === 'how' ? 'true' : 'false', howDeg: s.more === 'how' ? 180 : 0,
+      toggleHow: function () { self.setState({ more: s.more === 'how' ? '' : 'how' }); },
+      why: s.more === 'why', whyClosed: s.more !== 'why', whyExpanded: s.more === 'why' ? 'true' : 'false', whyDeg: s.more === 'why' ? 180 : 0,
+      toggleWhy: function () { self.setState({ more: s.more === 'why' ? '' : 'why' }); },
+      tone: tone,
+      ways: pick(WAYS, s.way, 'way'),
+      ownText: comma(s.own), etcText: comma(s.etc), howRows: howRows,
+      resultLabel: '집주인에게 청구할 수 있는 비용(직접 신청)', resultText: fmt(total),
+      resultLine: '인지대, 송달료, 등록면허세·지방교육세, 등기신청수수료를 더했습니다. 영수증을 모아 두셨다가 보증금과 함께 청구하거나 밀린 월세와 상계하실 수 있습니다.',
+      resultColor: tone,
+      onOwn: function (e) { self.setState({ own: num(e) }); },
+      onEtc: function (e) { self.setState({ etc: num(e) }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

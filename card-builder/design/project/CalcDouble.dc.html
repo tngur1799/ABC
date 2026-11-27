@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>계산기. 계약금 배액</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<section aria-labelledby="cb-h" style="width: 100%; box-sizing: border-box; background: #F2F5F9; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 14px; font-family: 'IBM Plex Sans KR', sans-serif; color: #1D2A24">
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <h2 id="cb-h" style="margin: 0; font-size: 15px; font-weight: 600">계약을 깨면 얼마를 주고받나</h2>
+    <span style="font-size: 13px; color: #3C4842; line-height: 1.55">계약금만 오간 단계라면 정해진 금액으로 계약을 풀 수 있습니다.</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <label for="cb-dep" style="font-size: 13.5px; font-weight: 600">1. 낸 계약금</label>
+    <div style="display: flex; align-items: center; background: #FFFFFF; border: 1px solid #C5CDD8; border-radius: 8px; padding: 0 12px; height: 48px">
+      <input id="cb-dep" inputmode="numeric" value="{{depText}}" onChange="{{onDep}}" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 16px; text-align: right; background: transparent; color: #1D2A24">
+      <span style="font-size: 13px; color: #55605A; margin-left: 6px">만 원</span>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span id="cb-who" style="font-size: 13.5px; font-weight: 600">2. 누가 계약을 깨려고 합니까?</span>
+    <div role="group" aria-labelledby="cb-who" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+      <sc-for list="{{whos}}" as="w" hint-placeholder-count="2">
+        <button type="button" aria-pressed="{{w.pressed}}" onClick="{{w.pick}}" style="font: inherit; font-size: 14px; height: 44px; border-radius: 8px; border: 1px solid {{w.border}}; background: {{w.bg}}; color: #1D2A24; font-weight: {{w.weight}}">{{w.label}}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span id="cb-stage" style="font-size: 13.5px; font-weight: 600">3. 지금 어디까지 왔습니까?</span>
+    <div role="group" aria-labelledby="cb-stage" style="display: flex; flex-direction: column; gap: 6px">
+      <sc-for list="{{stages}}" as="t" hint-placeholder-count="2">
+        <button type="button" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}" style="text-align: left; font: inherit; font-size: 14px; min-height: 44px; padding: 10px 12px; border-radius: 8px; border: 1px solid {{t.border}}; background: {{t.bg}}; color: #1D2A24; font-weight: {{t.weight}}">{{t.label}}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div aria-live="polite" style="background: #FFFFFF; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px; border: 1px solid #D9DEE6">
+    <span style="font-size: 13px; color: #55605A">{{resultLabel}}</span>
+    <span style="font-size: 28px; font-weight: 600; color: {{tone}}">{{resultText}}</span>
+    <span style="font-size: 13.5px; line-height: 1.6">{{resultNote}}</span>
+  </div>
+
+  <div style="border-top: 1px solid #D9DEE6; display: flex; flex-direction: column">
+    <button type="button" aria-expanded="{{howExpanded}}" onClick="{{toggleHow}}" style="font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 10px 0 0; border: 0; background: transparent; color: #1D2A24; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left">
+      <sc-if value="{{howClosed}}" hint-placeholder-val="{{ true }}"><span>계산 방법 보기</span></sc-if>
+      <sc-if value="{{how}}" hint-placeholder-val="{{ false }}"><span>계산 방법 접기</span></sc-if>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink: 0; transform: rotate({{howDeg}}deg)"><path d="M4 6l4 4 4-4" stroke="#55605A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <sc-if value="{{how}}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top: 8px; background: #FFFFFF; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">계약금으로 풀 수 있는 때</span>
+        <span style="font-size: 13.5px; line-height: 1.6">중도금이나 잔금처럼 어느 한쪽이 계약을 이행하기 시작하기 전까지입니다. 집주인은 받은 계약금의 두 배를 돌려주고, 세입자는 낸 계약금을 포기합니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">근거: 민법 제565조 제1항</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">그 밖의 배상</span>
+        <span style="font-size: 13.5px; line-height: 1.6">이렇게 계약을 풀면 따로 손해배상을 물지 않습니다. 이행을 시작한 뒤에는 합의하거나, 계약을 어긴 쪽에 손해배상을 청구하는 문제가 됩니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">근거: 민법 제565조 제2항</span>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+  <div style="border-top: 1px solid #D9DEE6; display: flex; flex-direction: column">
+    <button type="button" aria-expanded="{{whyExpanded}}" onClick="{{toggleWhy}}" style="font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 10px 0 0; border: 0; background: transparent; color: #1D2A24; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left">
+      <sc-if value="{{whyClosed}}" hint-placeholder-val="{{ true }}"><span>판단 근거 보기</span></sc-if>
+      <sc-if value="{{why}}" hint-placeholder-val="{{ false }}"><span>판단 근거 접기</span></sc-if>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink: 0; transform: rotate({{whyDeg}}deg)"><path d="M4 6l4 4 4-4" stroke="#55605A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <sc-if value="{{why}}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top: 8px; background: #FFFFFF; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 12px">
+        <p style="margin: 0; font-size: 12.5px; line-height: 1.6; color: #55605A">법 조문이 아니라 실제 사례와 판례에서 가져온 내용입니다.</p>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">기본값과 가계약</span>
+          <span style="font-size: 13.5px; line-height: 1.6">기본값 300만 원은 상담사례 C15의 가계약금입니다. 보증금·기간 같은 주요 조건에 합의했다면 가계약이라도 계약이 성립한다고 봤고(대법원 2005다39594), 이 사례는 집주인이 약속을 어기면 두 배를 돌려주기로 따로 정해 두었습니다.</span>
+          <span style="font-size: 12px; line-height: 1.5; color: #55605A">출처: 한국부동산원 2025 임대차 상담사례집 47쪽</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">가계약금만 오갔다면</span>
+          <span style="font-size: 13.5px; line-height: 1.6">가계약금을 해약금(포기하거나 두 배로 돌려주는 돈)으로 보려면 그런 약정이 있었다고 인정할 사정이 필요하다고 본 판결입니다.</span>
+          <span style="font-size: 12px; line-height: 1.5; color: #55605A">출처: 대법원 2022. 9. 29. 선고 2022다247187 판결(한국부동산원 조정위원회 누리집)</span>
+        </div>
+        <a href="https://www.reb.or.kr/reb/cm/cntnts/cntntsView.do?mi=10257&amp;cntntsId=1482" target="_blank" rel="noopener" style="font-size: 13.5px; min-height: 44px; display: flex; align-items: center">한국부동산원 상담사례집 원문 보기</a>
+        <a href="https://adrhome.reb.or.kr/adrhome/reb/LO010100/bbs/View.do?boardIdx=169&amp;boardNo=9" target="_blank" rel="noopener" style="font-size: 13.5px; min-height: 44px; display: flex; align-items: center">판례 게시글 보기</a>
+      </div>
+    </sc-if>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tone":{"editor":"color","default":"#2D5F6E"},"$preview":{"width":320,"height":1310}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { more: '', dep: 300, who: 'owner', stage: 'before' };
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var tone = this.props.tone ?? '#2D5F6E';
+    var num = function (e) { return parseInt(String(e.target.value).replace(/[^0-9]/g, ''), 10) || 0; };
+    var comma = function (v) { return Number(v).toLocaleString('ko-KR'); };
+    var won = function (manwon) {
+      var v = Math.round(manwon) * 10000;
+      if (v <= 0) return '0원';
+      var eok = Math.floor(v / 100000000);
+      var man = Math.floor((v % 100000000) / 10000);
+      return ((eok ? eok + '억 ' : '') + (man ? comma(man) + '만 ' : '')).trim() + ' 원';
+    };
+    var pill = function (on) { return { bg: on ? '#E8EEF6' : '#FFFFFF', border: on ? tone : '#C5CDD8', weight: on ? '600' : '400', pressed: on ? 'true' : 'false' }; };
+    var whos = [{ id: 'owner', label: '집주인' }, { id: 'me', label: '나(세입자)' }].map(function (w) {
+      var p = pill(w.id === s.who); p.label = w.label; p.pick = function () { self.setState({ who: w.id }); }; return p;
+    });
+    var stages = [{ id: 'before', label: '계약금만 냈습니다' }, { id: 'after', label: '중도금이나 잔금도 냈습니다' }].map(function (t) {
+      var p = pill(t.id === s.stage); p.label = t.label; p.pick = function () { self.setState({ stage: t.id }); }; return p;
+    });
+    var label, text, note;
+    if (s.stage === 'after') {
+      label = '계약금으로 풀 수 있는 단계가 지났습니다';
+      text = '협의 필요';
+      note = '계약금만으로는 더 이상 풀 수 없어, 합의하거나 손해배상으로 풀어야 합니다.';
+    } else if (s.who === 'owner') {
+      label = '집주인이 돌려줘야 하는 금액';
+      text = won(s.dep * 2);
+      note = '받은 계약금 ' + won(s.dep) + '에 같은 금액을 더 얹어 돌려줘야 계약을 풀 수 있습니다.';
+    } else {
+      label = '내가 포기하는 금액';
+      text = won(s.dep);
+      note = '낸 계약금을 포기하면 계약을 풀 수 있습니다.';
+    }
+    return {
+      how: s.more === 'how', howClosed: s.more !== 'how', howExpanded: s.more === 'how' ? 'true' : 'false', howDeg: s.more === 'how' ? 180 : 0,
+      toggleHow: function () { self.setState({ more: s.more === 'how' ? '' : 'how' }); },
+      why: s.more === 'why', whyClosed: s.more !== 'why', whyExpanded: s.more === 'why' ? 'true' : 'false', whyDeg: s.more === 'why' ? 180 : 0,
+      toggleWhy: function () { self.setState({ more: s.more === 'why' ? '' : 'why' }); },
+      tone: tone, whos: whos, stages: stages, depText: comma(s.dep),
+      resultLabel: label, resultText: text, resultNote: note,
+      onDep: function (e) { self.setState({ dep: num(e) }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>시안 B. 두 번째 질문</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F5A46}a:hover{color:#173F32}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F6F2; color: #1D2A24; font-family: 'IBM Plex Sans KR', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="background: {{accent}}; color: #FFFFFF; padding: 20px 20px 26px; display: flex; flex-direction: column; gap: 22px">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <span style="font-size: 17px; font-weight: 600">[사이트 이름]</span>
+      <a href="#" style="color: #FFFFFF; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; display: flex; align-items: center">전문가용 계산기</a>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; gap: 6px" aria-label="질문 3개 중 두 번째">
+        <span style="height: 4px; flex: 1; background: #FFFFFF; border-radius: 2px"></span>
+        <span style="height: 4px; flex: 1; background: #FFFFFF; border-radius: 2px"></span>
+        <span style="height: 4px; flex: 1; background: rgba(255,255,255,0.35); border-radius: 2px"></span>
+      </div>
+      <span style="font-size: 13px; color: #DCE8E2">두 번째 질문</span>
+      <h1 style="margin: 0; font-size: 24px; line-height: 1.4; font-weight: 600; letter-spacing: -0.4px">어떤 계약을<br>하십니까?</h1>
+    </div>
+  </header>
+
+  <main style="flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+    <p style="margin: 0 0 4px; font-size: 13px; color: #55605A">앞에서 고르신 단계: 계약을 앞두고</p>
+
+    <button type="button" aria-pressed="true" style="text-align: left; font: inherit; color: #1D2A24; background: #E7F0EB; border: 2px solid {{accent}}; border-radius: 12px; padding: 15px 15px; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 76px">
+      <span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 16px; font-weight: 600">전세</span><span style="font-size: 13px; color: #55605A">보증금만 내고 삽니다</span></span>
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="{{accent}}"/><path d="M7 11.2l2.8 2.8L15 8.6" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button type="button" aria-pressed="false" style="text-align: left; font: inherit; color: #1D2A24; background: #FFFFFF; border: 1px solid #D6DBD3; border-radius: 12px; padding: 16px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 76px">
+      <span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 16px; font-weight: 600">월세</span><span style="font-size: 13px; color: #55605A">보증금과 함께 매달 월세를 냅니다</span></span>
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="8.2" stroke="#AEB6AC" stroke-width="1.6"/></svg>
+    </button>
+    <button type="button" aria-pressed="false" style="text-align: left; font: inherit; color: #1D2A24; background: #FFFFFF; border: 1px solid #D6DBD3; border-radius: 12px; padding: 16px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 76px">
+      <span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 16px; font-weight: 600">매매</span><span style="font-size: 13px; color: #55605A">집을 삽니다</span></span>
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="8.2" stroke="#AEB6AC" stroke-width="1.6"/></svg>
+    </button>
+    <button type="button" aria-pressed="false" style="text-align: left; font: inherit; color: #1D2A24; background: #FFFFFF; border: 1px solid #D6DBD3; border-radius: 12px; padding: 16px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 76px">
+      <span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 16px; font-weight: 600">집을 빌려주는 쪽입니다</span><span style="font-size: 13px; color: #55605A">임대인으로서 계약합니다</span></span>
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="8.2" stroke="#AEB6AC" stroke-width="1.6"/></svg>
+    </button>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: auto; padding-bottom: 6px">
+      <a href="Steps.dc.html" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 10px; border: 1px solid #C9D0C7; background: #FFFFFF; color: #1D2A24; font-size: 15px; text-decoration: none">이전</a>
+      <a href="Steps3.dc.html" style="grid-column: span 2; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 10px; background: {{accent}}; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none">다음 질문</a>
+    </div>
+  </main>
+
+  <footer style="padding: 4px 20px 22px; font-size: 12px; color: #55605A; line-height: 1.6">반전세도 월세로 고르시면 됩니다.</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#1F5A46","options":["#1F5A46","#1F3C68","#3B3F46"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#1F5A46' };
+  }
+}
+</script>
+</body>
+</html>

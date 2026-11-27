@@ -1,0 +1,46 @@
+    <section style="border: 1px solid #D6DBD3; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column">
+      <h2 style="margin: 0; font-size: 14.5px; font-weight: 600">
+        <button type="button" aria-expanded="{{caseExpanded}}" onClick="{{toggleCase}}" style="width: 100%; font: inherit; min-height: 52px; padding: 12px 14px; border: 0; background: #F7F8F5; color: #1D2A24; display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left">
+          <sc-if value="{{caseClosed}}" hint-placeholder-val="{{ true }}"><span>실제 조정 사례 보기</span></sc-if>
+          <sc-if value="{{caseOpen}}" hint-placeholder-val="{{ false }}"><span>실제 조정 사례 접기</span></sc-if>
+          <span style="display: flex; align-items: center; gap: 8px; flex-shrink: 0"><span style="font-size: 13px; font-weight: 400; color: #55605A">3건</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink: 0; transform: rotate({{caseDeg}}deg)"><path d="M4 6l4 4 4-4" stroke="#55605A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+      </h2>
+      <sc-if value="{{caseOpen}}" hint-placeholder-val="{{ false }}">
+        <div style="border-top: 1px solid #D6DBD3; display: flex; flex-direction: column">
+          <dl style="margin: 0; display: flex; flex-direction: column">
+            <div style="display: flex; gap: 12px; padding: 12px 14px; border-bottom: 1px solid #ECEFE9">
+              <dt style="width: 40px; flex-shrink: 0; font-size: 13px; font-weight: 600; color: {{tone}}">상황</dt>
+              <dd style="margin: 0; font-size: 14px; line-height: 1.6">신축 아파트 첫 세입자. 바닥 긁힘 때문에 400만 원을 맡겨 뒀는데, 집주인이 알리지 않고 바닥 전체를 바꾼 뒤 이 돈과 장기수선충당금 31만 원을 돌려주지 않음.</dd>
+            </div>
+            <div style="display: flex; gap: 12px; padding: 12px 14px; border-bottom: 1px solid #ECEFE9">
+              <dt style="width: 40px; flex-shrink: 0; font-size: 13px; font-weight: 600; color: {{tone}}">판단</dt>
+              <dd style="margin: 0; font-size: 14px; line-height: 1.6">첫 세입자라 통상 손모로 보긴 어렵지만 바닥 전체 교체비를 다 지울 수는 없음. 감가상각 없이 부담시키는 건 부당(서울중앙지법 2019가합4453).</dd>
+            </div>
+            <div style="display: flex; gap: 12px; padding: 12px 14px">
+              <dt style="width: 40px; flex-shrink: 0; font-size: 13px; font-weight: 600; color: {{tone}}">결과</dt>
+              <dd style="margin: 0; font-size: 14px; line-height: 1.6">세입자가 281만 원을 부담하고, 장기수선충당금을 포함해 150만 원 반환.</dd>
+            </div>
+          </dl>
+          <div style="background: #F7F8F5; padding: 10px 14px; display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 12.5px; color: #55605A">출처: 대한법률구조공단 2025 임대차분쟁 조정사례집 42쪽</span>
+            <a href="https://www.hldcc.or.kr/" target="_blank" rel="noopener" style="font-size: 13.5px; min-height: 44px; display: flex; align-items: center">조정사례 게시판 보기</a>
+          </div>
+          <div style="border-top: 1px solid #ECEFE9; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+            <h3 style="margin: 0; font-size: 13px; font-weight: 600">비슷한 사례</h3>
+            <div style="border-top: 1px solid #ECEFE9; padding-top: 8px; display: flex; flex-direction: column; gap: 4px">
+              <span style="font-size: 12px; font-weight: 600; color: {{tone}}">조정 사례</span>
+              <span style="font-size: 13.5px; line-height: 1.6">5년 살고 나가자 집주인이 장기수선충당금 250만 원을 붙잡아 두고 원상회복비 240만 원(견적 380만 원)을 요구.</span>
+              <span style="font-size: 13px; line-height: 1.6; color: #3C4842">결과: 세입자가 130만 원을 부담하고, 장기수선충당금에서 빼고 남은 106만 원 반환.</span>
+              <a href="https://www.hldcc.or.kr/" target="_blank" rel="noopener" style="font-size: 12.5px; line-height: 1.5; min-height: 44px; display: flex; align-items: center">대한법률구조공단 2025 임대차분쟁 조정사례집 63쪽 원문 보기</a>
+            </div>
+            <div style="border-top: 1px solid #ECEFE9; padding-top: 8px; display: flex; flex-direction: column; gap: 4px">
+              <span style="font-size: 12px; font-weight: 600; color: {{tone}}">조정 사례</span>
+              <span style="font-size: 13.5px; line-height: 1.6">합의해지 뒤 집주인이 원상회복을 이유로 보증금 일부를 돌려주지 않음. 세입자는 통상 손모라고 주장.</span>
+              <span style="font-size: 13px; line-height: 1.6; color: #3C4842">결과: 원상회복비 일부만 세입자가 부담. 미반환 보증금과 장기수선충당금은 집주인이 부담해 40만 3,670원 지급.</span>
+              <a href="https://adrhome.reb.or.kr/adrhome/reb/LO010100/bbs/View.do?boardIdx=30&amp;boardNo=11" target="_blank" rel="noopener" style="font-size: 12.5px; line-height: 1.5; min-height: 44px; display: flex; align-items: center">한국부동산원 조정위원회 누리집 조정사례(2022 게시) 원문 보기</a>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+    </section>

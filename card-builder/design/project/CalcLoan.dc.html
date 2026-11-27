@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>계산기. 버팀목 전세대출</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F3C68}a:hover{color:#14233A}
+</style>
+</helmet>
+<section aria-labelledby="co-h" style="width: 100%; box-sizing: border-box; background: #F2F5F9; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 14px; font-family: 'IBM Plex Sans KR', sans-serif; color: #1D2A24">
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <h2 id="co-h" style="margin: 0; font-size: 15px; font-weight: 600">버팀목 전세대출 자격 점검</h2>
+    <span style="font-size: 13px; color: #3C4842; line-height: 1.55">주택도시기금 버팀목은 시중 전세대출보다 금리가 낮습니다.</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span id="co-kind" style="font-size: 13.5px; font-weight: 600">1. 어떤 가구입니까?</span>
+    <div role="group" aria-labelledby="co-kind" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+      <sc-for list="{{kinds}}" as="p" hint-placeholder-count="3">
+        <button type="button" aria-pressed="{{p.pressed}}" onClick="{{p.pick}}" style="font: inherit; font-size: 14px; line-height: 1.4; min-height: 44px; padding: 8px; border-radius: 8px; border: 1px solid {{p.border}}; background: {{p.bg}}; color: #1D2A24; font-weight: {{p.weight}}">{{p.label}}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="co-age" style="font-size: 13.5px; font-weight: 600">2. 만 나이</label>
+      <div style="display: flex; align-items: center; background: #FFFFFF; border: 1px solid #C5CDD8; border-radius: 8px; padding: 0 12px; height: 48px">
+        <input id="co-age" inputmode="numeric" value="{{ageText}}" onChange="{{onAge}}" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 16px; text-align: right; background: transparent; color: #1D2A24">
+        <span style="font-size: 13px; color: #55605A; margin-left: 6px">세</span>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="co-inc" style="font-size: 13.5px; font-weight: 600">3. 부부 합산 연소득</label>
+      <div style="display: flex; align-items: center; background: #FFFFFF; border: 1px solid #C5CDD8; border-radius: 8px; padding: 0 12px; height: 48px">
+        <input id="co-inc" inputmode="numeric" value="{{incText}}" onChange="{{onInc}}" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 16px; text-align: right; background: transparent; color: #1D2A24">
+        <span style="font-size: 13px; color: #55605A; margin-left: 6px">만 원</span>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="co-asset" style="font-size: 13.5px; font-weight: 600">4. 부부 합산 순자산</label>
+      <div style="display: flex; align-items: center; background: #FFFFFF; border: 1px solid #C5CDD8; border-radius: 8px; padding: 0 12px; height: 48px">
+        <input id="co-asset" inputmode="numeric" value="{{assetText}}" onChange="{{onAsset}}" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 16px; text-align: right; background: transparent; color: #1D2A24">
+        <span style="font-size: 13px; color: #55605A; margin-left: 6px">만 원</span>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="co-dep" style="font-size: 13.5px; font-weight: 600">5. 임차보증금</label>
+      <div style="display: flex; align-items: center; background: #FFFFFF; border: 1px solid #C5CDD8; border-radius: 8px; padding: 0 12px; height: 48px">
+        <input id="co-dep" inputmode="numeric" value="{{depText}}" onChange="{{onDep}}" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 16px; text-align: right; background: transparent; color: #1D2A24">
+        <span style="font-size: 13px; color: #55605A; margin-left: 6px">만 원</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span id="co-area" style="font-size: 13.5px; font-weight: 600">6. 집이 있는 곳</span>
+    <div role="group" aria-labelledby="co-area" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+      <sc-for list="{{areas}}" as="p" hint-placeholder-count="2">
+        <button type="button" aria-pressed="{{p.pressed}}" onClick="{{p.pick}}" style="font: inherit; font-size: 14px; line-height: 1.4; min-height: 44px; padding: 8px; border-radius: 8px; border: 1px solid {{p.border}}; background: {{p.bg}}; color: #1D2A24; font-weight: {{p.weight}}">{{p.label}}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div aria-live="polite" style="background: #FFFFFF; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px; border: 1px solid #D9DEE6">
+    <span style="font-size: 13px; color: #55605A">{{resultLabel}}</span>
+    <span style="font-size: 22px; font-weight: 600; line-height: 1.3; color: {{resultColor}}">{{resultText}}</span>
+    <span style="font-size: 13.5px; line-height: 1.6">{{resultLine}}</span>
+    <span style="font-size: 13.5px; line-height: 1.6">{{capLine}}</span>
+  </div>
+
+  <div style="border-top: 1px solid #D9DEE6; display: flex; flex-direction: column">
+    <button type="button" aria-expanded="{{howExpanded}}" onClick="{{toggleHow}}" style="font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 10px 0 0; border: 0; background: transparent; color: #1D2A24; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left">
+      <sc-if value="{{howClosed}}" hint-placeholder-val="{{ true }}"><span>계산 방법 보기</span></sc-if>
+      <sc-if value="{{how}}" hint-placeholder-val="{{ false }}"><span>계산 방법 접기</span></sc-if>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink: 0; transform: rotate({{howDeg}}deg)"><path d="M4 6l4 4 4-4" stroke="#55605A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <sc-if value="{{how}}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top: 8px; background: #FFFFFF; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px">
+        <sc-for list="{{howRows}}" as="h" hint-placeholder-count="6">
+        <div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #3C4842">{{h.label}}</span><span style="text-align: right; font-weight: {{h.weight}}; color: {{h.color}}">{{h.value}}</span></div>
+        </sc-for>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">공통 조건</span>
+        <span style="font-size: 13.5px; line-height: 1.6">무주택 세대주(예비 세대주 포함)이고, 부부 합산 순자산이 3억 4,500만 원 이하(2026년 기준)이며, 전용 85㎡ 이하 주택이어야 합니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">근거: 주택도시기금 버팀목 상품 안내(경기주거복지포털), 마이홈포털</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">일반 버팀목</span>
+        <span style="font-size: 13.5px; line-height: 1.6">부부 합산 연소득 5천만 원 이하(신혼 7,500만 원, 미성년 2자녀 이상 6천만 원). 보증금은 수도권 3억·그 밖 2억 원 이하(신혼·2자녀 이상 4억·3억). 일반가구 한도는 수도권 1억 2천만·그 밖 8천만 원, 보증금의 70% 안입니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">근거: 주택도시기금 버팀목전세자금 안내</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">청년전용 버팀목</span>
+        <span style="font-size: 13.5px; line-height: 1.6">만 19~34세, 연소득 5천만 원 이하(신혼 7,500만, 2자녀 이상 6천만 원), 보증금 3억 원 이하. 한도는 1억 5천만 원(만 25세 미만 단독세대주 1억 2천만 원, 전용 60㎡ 이하 주택만), 보증금의 80% 안입니다. 2025년 6월 27일 전에 맺은 계약은 2억 원(1억 5천만 원)까지였습니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">근거: 주택도시기금 청년전용 버팀목전세자금 안내(경기주거복지포털)</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">금리</span>
+        <span style="font-size: 13.5px; line-height: 1.6">일반은 소득·보증금 구간에 따라 연 2.5~3.5%, 청년전용은 소득에 따라 연 2.2~3.3%이고, 지방 주택은 0.2%p 낮습니다. 우대금리는 따로 붙습니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">근거: 국토교통부 고시 금리(변동)</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">신혼·2자녀 이상 한도</span>
+        <span style="font-size: 13.5px; line-height: 1.6">신혼·2자녀 이상 가구의 한도는 2025년 6월 27일 대출 규제 뒤 바뀐 기준이 있어, 기금 누리집에서 확인하시는 것이 정확합니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">근거: 주택도시기금 상품 안내</span>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+  <div style="border-top: 1px solid #D9DEE6; display: flex; flex-direction: column">
+    <button type="button" aria-expanded="{{whyExpanded}}" onClick="{{toggleWhy}}" style="font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 10px 0 0; border: 0; background: transparent; color: #1D2A24; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left">
+      <sc-if value="{{whyClosed}}" hint-placeholder-val="{{ true }}"><span>판단 근거 보기</span></sc-if>
+      <sc-if value="{{why}}" hint-placeholder-val="{{ false }}"><span>판단 근거 접기</span></sc-if>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink: 0; transform: rotate({{whyDeg}}deg)"><path d="M4 6l4 4 4-4" stroke="#55605A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <sc-if value="{{why}}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top: 8px; background: #FFFFFF; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 12px">
+        <p style="margin: 0; font-size: 12.5px; line-height: 1.6; color: #55605A">법 조문이 아니라 실제 사례와 통계에서 가져온 내용입니다.</p>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">심사에 걸리는 시간</span>
+        <span style="font-size: 13.5px; line-height: 1.6">이용 예시 U08에서 서울로 직장을 옮긴 청년은 청년전용 버팀목을 쓰기 전에 기금e든든에서 HUG 보증 적격 여부부터 확인받아야 했고, 심사에만 한 달 가까이 걸렸습니다. 잔금일보다 넉넉히 앞서 준비하셔야 합니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">출처: 대한민국 정책브리핑 정책기자단 2024.11.8</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">처음 값</span>
+        <span style="font-size: 13.5px; line-height: 1.6">보증금 1억 4,800만 원은 서울시 청년 보증료 지원 신청자의 평균 보증금(U03), 연소득 4,500만 원은 2024년 귀속 직장인 평균 급여입니다. 나이와 순자산은 예시입니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">출처: 내 손안에 서울 2022.10.14, 세계일보 2026.2.19</span>
+        </div>
+        <a href="https://www.korea.kr/news/reporterView.do?newsId=148935658" target="_blank" rel="noopener" style="font-size: 13.5px; min-height: 44px; display: flex; align-items: center">이용 예시 U08 원문 보기</a>
+      </div>
+    </sc-if>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tone":{"editor":"color","default":"#5B3F7A"},"$preview":{"width":320,"height":2010}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var mode = String(props.mode ?? '');
+    this.state = { more: '', kind: 'general', age: 28, inc: 4500, asset: 5000, dep: 14800, area: 'metro' };
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var tone = this.props.tone ?? '#5B3F7A';
+    var mode = String(this.props.mode ?? '');
+    var num = function (e) { return parseInt(String(e.target.value).replace(/[^0-9]/g, ''), 10) || 0; };
+    var comma = function (v) { return Number(v).toLocaleString('ko-KR'); };
+    var fmt = function (v) {
+      v = Math.round(v);
+      if (v <= 0) return '0원';
+      var eok = Math.floor(v / 100000000), man = Math.floor((v % 100000000) / 10000), rest = v % 10000;
+      var out = (eok ? eok + '억 ' : '') + (man ? comma(man) + '만 ' : '');
+      return rest ? out + comma(rest) + '원' : out.trim() + ' 원';
+    };
+    var won = function (manwon) { return fmt(Math.round(manwon * 10000 / 100) * 100); };
+    var pick = function (opts, cur, key) {
+      return opts.map(function (o) {
+        var on = o[0] === cur;
+        return { label: o[1], pressed: on ? 'true' : 'false', bg: on ? '#E8EEF6' : '#FFFFFF', border: on ? tone : '#C5CDD8', weight: on ? '600' : '400',
+          pick: function () { var x = {}; x[key] = o[0]; self.setState(x); } };
+      });
+    };
+    var checks = function (items, key) {
+      return items.map(function (label, i) {
+        var on = !!s[key][i];
+        return { label: label, pressed: on ? 'true' : 'false', bg: on ? tone : '#FFFFFF', border: on ? tone : '#8D97A6',
+          pick: function () { var arr = s[key].slice(); arr[i] = !on; var x = {}; x[key] = arr; self.setState(x); } };
+      });
+    };
+    var row = function (label, value, bold) { return { label: label, value: value, weight: bold ? '600' : '400', color: '#1D2A24' }; };
+    var KIND = [['general', '일반'], ['newly', '신혼(7년 이내)'], ['kids', '미성년 2자녀 이상']];
+    var AREA = [['metro', '수도권'], ['local', '수도권 밖']];
+    var INC = { general: 5000, newly: 7500, kids: 6000 };
+    var metro = s.area === 'metro';
+    var cut = metro ? 0 : 0.2;
+    var depMaxG = s.kind === 'general' ? (metro ? 30000 : 20000) : (metro ? 40000 : 30000);
+    var rateG = function () {
+      var r = s.inc <= 2000 ? 0 : s.inc <= 4000 ? 1 : s.inc <= 6000 ? 2 : 3;
+      var c = s.dep <= 5000 ? 0 : s.dep <= 10000 ? 1 : 2;
+      return [[2.5, 2.6, 2.7], [2.7, 2.8, 2.9], [3.0, 3.1, 3.2], [3.3, 3.4, 3.5]][r][c] - cut;
+    };
+    var rateY = function () { return (s.inc <= 2000 ? 2.2 : s.inc <= 4000 ? 2.5 : s.inc <= 6000 ? 2.9 : 3.3) - cut; };
+    var common = s.asset <= 34500 && s.inc <= INC[s.kind];
+    var okG = common && s.dep <= depMaxG;
+    var okY = common && s.age >= 19 && s.age <= 34 && s.dep <= 30000;
+    var limY = Math.min(s.age < 25 ? 12000 : 15000, Math.floor(s.dep * 0.8));
+    var limG = s.kind === 'general' ? Math.min(metro ? 12000 : 8000, Math.floor(s.dep * 0.7)) : 0;
+    var pct = function (v) { return '연 ' + v.toFixed(1) + '%'; };
+    var why = [];
+    if (s.asset > 34500) why.push('순자산이 3억 4,500만 원을 넘습니다');
+    if (s.inc > INC[s.kind]) why.push('연소득이 ' + won(INC[s.kind]) + '을 넘습니다');
+    if (common && !okG && !okY) why.push('보증금이 상품 기준을 넘습니다');
+    var text, line, cap, color = tone;
+    if (okY) {
+      text = '청년전용 버팀목 대상입니다';
+      line = '한도는 약 ' + won(limY) + (s.age < 25 ? '(만 25세 미만 단독세대주 기준, 전용 60㎡ 이하 주택)' : '') + ', 기본금리는 ' + pct(rateY()) + '입니다(우대 전).';
+      cap = okG ? '일반 버팀목도 됩니다. ' + (limG ? '한도 약 ' + won(limG) + ', ' : '') + '기본금리 ' + pct(rateG()) + '입니다.' : '';
+    } else if (okG) {
+      text = '일반 버팀목 대상입니다';
+      line = (limG ? '한도는 약 ' + won(limG) + ', ' : '신혼·2자녀 이상 한도는 기금 누리집에서 확인하시고, ') + '기본금리는 ' + pct(rateG()) + '입니다(우대 전).';
+      cap = s.age >= 19 && s.age <= 34 ? '' : '청년전용은 만 19~34세만 됩니다.';
+    } else {
+      text = '버팀목 기준을 넘습니다'; color = '#9E2B25';
+      line = why.join(', ') + '.'; cap = '';
+    }
+    var howRows = [row('일반 버팀목 보증금 한도', won(depMaxG)), row('일반 버팀목', okG ? '대상' : '해당 없음', true), row('청년전용 버팀목', okY ? '대상' : '해당 없음', true)];
+    return {
+      how: s.more === 'how', howClosed: s.more !== 'how', howExpanded: s.more === 'how' ? 'true' : 'false', howDeg: s.more === 'how' ? 180 : 0,
+      toggleHow: function () { self.setState({ more: s.more === 'how' ? '' : 'how' }); },
+      why: s.more === 'why', whyClosed: s.more !== 'why', whyExpanded: s.more === 'why' ? 'true' : 'false', whyDeg: s.more === 'why' ? 180 : 0,
+      toggleWhy: function () { self.setState({ more: s.more === 'why' ? '' : 'why' }); },
+      tone: tone,
+      kinds: pick(KIND, s.kind, 'kind'), areas: pick(AREA, s.area, 'area'),
+      ageText: comma(s.age), incText: comma(s.inc), assetText: comma(s.asset), depText: comma(s.dep), howRows: howRows,
+      resultLabel: '버팀목 전세자금대출(2026년 기준)', resultText: text, resultLine: line, capLine: cap, resultColor: color,
+      onAge: function (e) { self.setState({ age: num(e) }); },
+      onInc: function (e) { self.setState({ inc: num(e) }); },
+      onAsset: function (e) { self.setState({ asset: num(e) }); },
+      onDep: function (e) { self.setState({ dep: num(e) }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

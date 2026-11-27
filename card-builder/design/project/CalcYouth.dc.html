@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>계산기. 청년월세 자격</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F3C68}a:hover{color:#14233A}
+</style>
+</helmet>
+<section aria-labelledby="cy-h" style="width: 100%; box-sizing: border-box; background: #F2F5F9; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 14px; font-family: 'IBM Plex Sans KR', sans-serif; color: #1D2A24">
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <h2 id="cy-h" style="margin: 0; font-size: 15px; font-weight: 600">청년월세 지원 자격 점검</h2>
+    <span style="font-size: 13px; color: #3C4842; line-height: 1.55">부모와 따로 사는 청년은 월세를 월 최대 20만 원, 최장 24개월 지원받을 수 있습니다.</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="cy-born" style="font-size: 13.5px; font-weight: 600">1. 태어난 해</label>
+      <div style="display: flex; align-items: center; background: #FFFFFF; border: 1px solid #C5CDD8; border-radius: 8px; padding: 0 12px; height: 48px">
+        <input id="cy-born" inputmode="numeric" value="{{bornText}}" onChange="{{onBorn}}" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 16px; text-align: right; background: transparent; color: #1D2A24">
+        <span style="font-size: 13px; color: #55605A; margin-left: 6px">년</span>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="cy-inc" style="font-size: 13.5px; font-weight: 600">2. 내 월 소득(세전 근로·사업소득)</label>
+      <div style="display: flex; align-items: center; background: #FFFFFF; border: 1px solid #C5CDD8; border-radius: 8px; padding: 0 12px; height: 48px">
+        <input id="cy-inc" inputmode="numeric" value="{{incText}}" onChange="{{onInc}}" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 16px; text-align: right; background: transparent; color: #1D2A24">
+        <span style="font-size: 13px; color: #55605A; margin-left: 6px">만 원</span>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="cy-asset" style="font-size: 13.5px; font-weight: 600">3. 내 재산(자동차 포함, 보증금 대출 등 뺀 금액)</label>
+      <div style="display: flex; align-items: center; background: #FFFFFF; border: 1px solid #C5CDD8; border-radius: 8px; padding: 0 12px; height: 48px">
+        <input id="cy-asset" inputmode="numeric" value="{{assetText}}" onChange="{{onAsset}}" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 16px; text-align: right; background: transparent; color: #1D2A24">
+        <span style="font-size: 13px; color: #55605A; margin-left: 6px">만 원</span>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="cy-rent" style="font-size: 13.5px; font-weight: 600">4. 실제 월세(관리비 빼고)</label>
+      <div style="display: flex; align-items: center; background: #FFFFFF; border: 1px solid #C5CDD8; border-radius: 8px; padding: 0 12px; height: 48px">
+        <input id="cy-rent" inputmode="numeric" value="{{rentText}}" onChange="{{onRent}}" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 16px; text-align: right; background: transparent; color: #1D2A24">
+        <span style="font-size: 13px; color: #55605A; margin-left: 6px">만 원</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <span id="cy-free" style="font-size: 13.5px; font-weight: 600">5. 부모 기준</span>
+    <div role="group" aria-labelledby="cy-free" style="display: flex; flex-direction: column; gap: 6px">
+      <sc-for list="{{freeList}}" as="c" hint-placeholder-count="1">
+        <button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="text-align: left; font: inherit; font-size: 14px; line-height: 1.5; min-height: 48px; padding: 10px 12px; border-radius: 8px; border: 1px solid #C5CDD8; background: #FFFFFF; color: #1D2A24; display: flex; align-items: center; gap: 10px">
+          <span style="width: 20px; height: 20px; border-radius: 4px; border: 1.6px solid {{c.border}}; background: {{c.bg}}; flex-shrink: 0; box-sizing: border-box"></span>
+          <span>{{c.label}}</span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+  <sc-if value="{{needParent}}" hint-placeholder-val="{{ true }}">
+  <div style="display: flex; flex-direction: column; gap: 10px">
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span id="cy-size" style="font-size: 13.5px; font-weight: 600">원가구 사람 수(나와 부모 포함)</span>
+    <div role="group" aria-labelledby="cy-size" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+      <sc-for list="{{sizes}}" as="p" hint-placeholder-count="4">
+        <button type="button" aria-pressed="{{p.pressed}}" onClick="{{p.pick}}" style="font: inherit; font-size: 14px; line-height: 1.4; min-height: 44px; padding: 8px; border-radius: 8px; border: 1px solid {{p.border}}; background: {{p.bg}}; color: #1D2A24; font-weight: {{p.weight}}">{{p.label}}</button>
+      </sc-for>
+    </div>
+  </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="cy-pinc" style="font-size: 13.5px; font-weight: 600">원가구 월 소득 합계(근로·사업소득)</label>
+      <div style="display: flex; align-items: center; background: #FFFFFF; border: 1px solid #C5CDD8; border-radius: 8px; padding: 0 12px; height: 48px">
+        <input id="cy-pinc" inputmode="numeric" value="{{pincText}}" onChange="{{onPinc}}" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 16px; text-align: right; background: transparent; color: #1D2A24">
+        <span style="font-size: 13px; color: #55605A; margin-left: 6px">만 원</span>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="cy-passet" style="font-size: 13.5px; font-weight: 600">원가구 재산 합계</label>
+      <div style="display: flex; align-items: center; background: #FFFFFF; border: 1px solid #C5CDD8; border-radius: 8px; padding: 0 12px; height: 48px">
+        <input id="cy-passet" inputmode="numeric" value="{{passetText}}" onChange="{{onPasset}}" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 16px; text-align: right; background: transparent; color: #1D2A24">
+        <span style="font-size: 13px; color: #55605A; margin-left: 6px">만 원</span>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <div aria-live="polite" style="background: #FFFFFF; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px; border: 1px solid #D9DEE6">
+    <span style="font-size: 13px; color: #55605A">{{resultLabel}}</span>
+    <span style="font-size: 24px; font-weight: 600; line-height: 1.3; color: {{resultColor}}">{{resultText}}</span>
+    <span style="font-size: 13.5px; line-height: 1.6">{{resultLine}}</span>
+    <span style="font-size: 13.5px; line-height: 1.6">{{capLine}}</span>
+  </div>
+
+  <div style="border-top: 1px solid #D9DEE6; display: flex; flex-direction: column">
+    <button type="button" aria-expanded="{{howExpanded}}" onClick="{{toggleHow}}" style="font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 10px 0 0; border: 0; background: transparent; color: #1D2A24; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left">
+      <sc-if value="{{howClosed}}" hint-placeholder-val="{{ true }}"><span>계산 방법 보기</span></sc-if>
+      <sc-if value="{{how}}" hint-placeholder-val="{{ false }}"><span>계산 방법 접기</span></sc-if>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink: 0; transform: rotate({{howDeg}}deg)"><path d="M4 6l4 4 4-4" stroke="#55605A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <sc-if value="{{how}}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top: 8px; background: #FFFFFF; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px">
+        <sc-for list="{{howRows}}" as="h" hint-placeholder-count="6">
+        <div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #3C4842">{{h.label}}</span><span style="text-align: right; font-weight: {{h.weight}}; color: {{h.color}}">{{h.value}}</span></div>
+        </sc-for>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">2026년 기준</span>
+        <span style="font-size: 13.5px; line-height: 1.6">만 19~34세(1991~2007년생)이고, 청년가구 소득이 기준 중위소득 60% 이하(1인 월 153만 8,543원), 재산이 1억 2,200만 원 이하여야 합니다. 근로·사업소득은 70%만 셉니다. 부모를 포함한 원가구는 소득이 중위소득 100% 이하, 재산이 4억 7천만 원 이하여야 합니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">근거: 2026년 청년월세 지원사업 모집공고(예: 전주시 공고 제2026-812호)</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">부모 기준을 보지 않는 경우</span>
+        <span style="font-size: 13.5px; line-height: 1.6">만 30세 이상이거나, 혼인(이혼 포함)했거나, 미혼부·모이거나, 30세 미만 미혼이라도 소득이 중위소득 50% 이상으로 생계가 분리됐다고 인정되면 원가구 소득·재산을 보지 않습니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">근거: 2026년 청년월세 지원사업 모집공고</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">받지 못하는 경우</span>
+        <span style="font-size: 13.5px; line-height: 1.6">부모와 함께 살거나, 집이나 분양권을 가졌거나, 자가·전세에 살거나, 2촌 이내 가족의 집을 빌렸거나, 공공임대에 살거나, 다른 현금성 월세 지원을 받는 중이면 받을 수 없습니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">근거: 2026년 청년월세 지원사업 모집공고</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">지원 금액</span>
+        <span style="font-size: 13.5px; line-height: 1.6">관리비를 뺀 실제 월세에서 월 최대 20만 원을, 생애 한 번 최장 24개월 받습니다. 2026년 모집은 3월 30일~5월 29일이었고 5월분부터 소급해 줬습니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">근거: 2026년 청년월세 지원사업 모집공고</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">바뀔 수 있는 기준</span>
+        <span style="font-size: 13.5px; line-height: 1.6">2027년 상반기 모집부터 청년 소득 기준이 중위소득 100%(1인 월 274만 원)로 넓어지고 근로·사업소득을 그대로 셉니다. 나이는 18~37세(35~37세는 군 복무 기간만큼)로, 차상위 이하 청년은 48개월까지로 늘릴 예정입니다. 정부 예산안이라 국회 심의에 따라 바뀔 수 있습니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">근거: 대한민국 정책브리핑 2026.9.16, 매일신문 2026.9.23</span>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+  <div style="border-top: 1px solid #D9DEE6; display: flex; flex-direction: column">
+    <button type="button" aria-expanded="{{whyExpanded}}" onClick="{{toggleWhy}}" style="font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 10px 0 0; border: 0; background: transparent; color: #1D2A24; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left">
+      <sc-if value="{{whyClosed}}" hint-placeholder-val="{{ true }}"><span>판단 근거 보기</span></sc-if>
+      <sc-if value="{{why}}" hint-placeholder-val="{{ false }}"><span>판단 근거 접기</span></sc-if>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink: 0; transform: rotate({{whyDeg}}deg)"><path d="M4 6l4 4 4-4" stroke="#55605A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <sc-if value="{{why}}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top: 8px; background: #FFFFFF; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 12px">
+        <p style="margin: 0; font-size: 12.5px; line-height: 1.6; color: #55605A">법 조문이 아니라 실제 사례와 통계에서 가져온 내용입니다.</p>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">처음 값</span>
+        <span style="font-size: 13.5px; line-height: 1.6">정책브리핑은 월 220만 원을 버는 1인 청년이 2026년 기준으로는 154만 원으로 계산돼 지원받을 수 있다는 예를 들었습니다. 정확한 기준은 153만 8,543원이어서 처음 값은 219만 원으로 넣었습니다. 전주시 안내도 근로소득만 있는 1인 청년의 기준을 월 약 219만 원으로 설명합니다. 월세 71만 원은 2026년 9월 서울 원룸 평균입니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">출처: 대한민국 정책브리핑 2026.9.16, 전주시 청년월세 FAQ, 아이뉴스24 2026.10.22</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">신청해 본 사례</span>
+        <span style="font-size: 13.5px; line-height: 1.6">이용 예시 U09에서 독립 청년인 기자는 복지로 자가점검으로 대상 가능성을 먼저 확인한 뒤 온라인으로 신청했고, 가족관계·임대차계약·월세 이체 증빙을 미리 준비해 어렵지 않게 마쳤습니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">출처: 대한민국 정책브리핑 정책기자단 2026.4.13</span>
+        </div>
+        <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148971987" target="_blank" rel="noopener" style="font-size: 13.5px; min-height: 44px; display: flex; align-items: center">정책브리핑 2027년 확대 안내 보기</a>
+        <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148962283" target="_blank" rel="noopener" style="font-size: 13.5px; min-height: 44px; display: flex; align-items: center">이용 예시 U09 원문 보기</a>
+      </div>
+    </sc-if>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tone":{"editor":"color","default":"#5B3F7A"},"$preview":{"width":320,"height":2330}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var mode = String(props.mode ?? '');
+    this.state = { more: '', born: 1999, inc: 219, asset: 1000, rent: 71, free: [false], size: 3, pinc: 500, passet: 30000 };
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var tone = this.props.tone ?? '#5B3F7A';
+    var mode = String(this.props.mode ?? '');
+    var num = function (e) { return parseInt(String(e.target.value).replace(/[^0-9]/g, ''), 10) || 0; };
+    var comma = function (v) { return Number(v).toLocaleString('ko-KR'); };
+    var fmt = function (v) {
+      v = Math.round(v);
+      if (v <= 0) return '0원';
+      var eok = Math.floor(v / 100000000), man = Math.floor((v % 100000000) / 10000), rest = v % 10000;
+      var out = (eok ? eok + '억 ' : '') + (man ? comma(man) + '만 ' : '');
+      return rest ? out + comma(rest) + '원' : out.trim() + ' 원';
+    };
+    var won = function (manwon) { return fmt(Math.round(manwon * 10000 / 100) * 100); };
+    var pick = function (opts, cur, key) {
+      return opts.map(function (o) {
+        var on = o[0] === cur;
+        return { label: o[1], pressed: on ? 'true' : 'false', bg: on ? '#E8EEF6' : '#FFFFFF', border: on ? tone : '#C5CDD8', weight: on ? '600' : '400',
+          pick: function () { var x = {}; x[key] = o[0]; self.setState(x); } };
+      });
+    };
+    var checks = function (items, key) {
+      return items.map(function (label, i) {
+        var on = !!s[key][i];
+        return { label: label, pressed: on ? 'true' : 'false', bg: on ? tone : '#FFFFFF', border: on ? tone : '#8D97A6',
+          pick: function () { var arr = s[key].slice(); arr[i] = !on; var x = {}; x[key] = arr; self.setState(x); } };
+      });
+    };
+    var row = function (label, value, bold) { return { label: label, value: value, weight: bold ? '600' : '400', color: '#1D2A24' }; };
+    var M26 = { 1: 2564238, 2: 4199292, 3: 5359036, 4: 6494738, 5: 7556719, 6: 8555952 };
+    var age = 2026 - s.born;
+    var inc60 = s.inc * 10000 * 0.7;
+    var limit60 = Math.round(M26[1] * 0.6);
+    var free = !!s.free[0] || age >= 30 || inc60 >= M26[1] * 0.5;
+    var bad = [];
+    if (s.born < 1991 || s.born > 2007) bad.push('2026년 대상은 1991~2007년생입니다');
+    var near = inc60 > limit60 && inc60 - limit60 <= 15000;
+    if (inc60 > limit60 && !near) bad.push('소득이 1인 청년가구 기준(70% 반영 후 ' + fmt(limit60) + ')을 넘습니다');
+    if (s.asset > 12200) bad.push('재산이 1억 2,200만 원을 넘습니다');
+    if (!free) {
+      if (s.pinc * 10000 * 0.7 > M26[s.size]) bad.push('원가구 소득이 ' + s.size + '인 기준(' + fmt(M26[s.size]) + ')을 넘습니다');
+      if (s.passet > 47000) bad.push('원가구 재산이 4억 7천만 원을 넘습니다');
+    }
+    var monthly = Math.min(s.rent, 20);
+    var text, line, color = tone;
+    if (bad.length) { text = '조건이 맞지 않습니다'; line = bad.join('. ') + '.'; color = '#9E2B25'; }
+    else if (near) { text = '기준에 아주 가깝습니다'; color = '#8A5300'; line = '70%로 센 소득이 기준(' + fmt(limit60) + ')을 ' + fmt(inc60 - limit60) + ' 넘습니다. 실제 소득평가액은 공제 항목에 따라 달라지니 복지로 자가점검으로 확인하십시오.'; }
+    else { text = '신청해 볼 만합니다'; line = '월 ' + won(monthly) + '씩 최장 24개월, 모두 ' + won(monthly * 24) + '까지 받을 수 있습니다. 2026년 모집은 5월 29일에 끝났습니다.'; }
+    var ok27 = s.inc <= 274 && s.asset <= 12200;
+    var cap = '2027년 상반기 모집 예정안(1인 월 274만 원, 소득 그대로)으로는 ' + (ok27 ? '청년 본인 소득·재산 조건에 듭니다.' : '청년 본인 조건에 들지 않습니다.');
+    var howRows = [row('내 소득(70% 반영)', fmt(inc60)), row('2026년 1인 기준(중위 60%)', fmt(limit60)), row('부모 기준', free ? '보지 않음' : s.size + '인 ' + fmt(M26[s.size]) + ' 이하'), row('월 지원액', won(monthly), true)];
+    return {
+      how: s.more === 'how', howClosed: s.more !== 'how', howExpanded: s.more === 'how' ? 'true' : 'false', howDeg: s.more === 'how' ? 180 : 0,
+      toggleHow: function () { self.setState({ more: s.more === 'how' ? '' : 'how' }); },
+      why: s.more === 'why', whyClosed: s.more !== 'why', whyExpanded: s.more === 'why' ? 'true' : 'false', whyDeg: s.more === 'why' ? 180 : 0,
+      toggleWhy: function () { self.setState({ more: s.more === 'why' ? '' : 'why' }); },
+      tone: tone,
+      bornText: String(s.born), incText: comma(s.inc), assetText: comma(s.asset), rentText: comma(s.rent),
+      pincText: comma(s.pinc), passetText: comma(s.passet),
+      freeList: checks(['만 30세 이상이거나, 결혼했거나, 미혼부·모입니다'], 'free'),
+      needParent: !free, sizes: pick([[2, '2명'], [3, '3명'], [4, '4명'], [5, '5명']], s.size, 'size'),
+      howRows: howRows,
+      resultLabel: '2026년 기준 점검 결과', resultText: text, resultLine: line, capLine: cap, resultColor: color,
+      onBorn: function (e) { self.setState({ born: num(e) }); },
+      onInc: function (e) { self.setState({ inc: num(e) }); },
+      onAsset: function (e) { self.setState({ asset: num(e) }); },
+      onRent: function (e) { self.setState({ rent: num(e) }); },
+      onPinc: function (e) { self.setState({ pinc: num(e) }); },
+      onPasset: function (e) { self.setState({ passet: num(e) }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

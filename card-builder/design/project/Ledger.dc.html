@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>시안 C. 통장 목록</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=IBM+Plex+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1E2A36}a:hover{color:#3A4A5C}
+input::placeholder{color:#66707A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F5F4; color: #1E2A36; font-family: 'IBM Plex Sans KR', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="padding: 26px 22px 0; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <h1 style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 26px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.3">부동산 계약<br>계산기</h1>
+        <p style="margin: 0; font-size: 13px; color: #4E5966">계약의 처음부터 끝까지, 필요한 셈을 해 드립니다.</p>
+      </div>
+      <div style="width: 58px; height: 58px; border-radius: 50%; border: 2px solid {{seal}}; color: {{seal}}; display: flex; align-items: center; justify-content: center; transform: rotate(-8deg); flex-shrink: 0; margin-top: 2px">
+        <span style="font-family: 'Noto Serif KR', serif; font-size: 16px; font-weight: 700">무료</span>
+      </div>
+    </div>
+    <div style="height: 4px; border-top: 1px solid #1E2A36; border-bottom: 1px solid #1E2A36"></div>
+    <label for="find-c" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">계산기 찾기</label>
+    <div style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #BFC7C4; border-radius: 6px; padding: 0 12px; height: 48px">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="#1E2A36" stroke-width="1.6"/><path d="M13.5 13.5L17 17" stroke="#1E2A36" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <input id="find-c" type="search" placeholder="무엇이 궁금하신지 적어 주십시오" style="flex: 1; border: 0; outline: none; font: inherit; font-size: 15px; color: #1E2A36; background: transparent; min-width: 0">
+    </div>
+    <nav aria-label="이용자 구분" style="display: flex; gap: 22px; border-bottom: 1px solid #C9D0CD">
+      <a href="#" aria-current="page" style="padding: 10px 0 9px; font-size: 14.5px; font-weight: 500; text-decoration: none; border-bottom: 2px solid #1E2A36; margin-bottom: -1px; min-height: 24px">일반 이용자</a>
+      <a href="#" style="padding: 10px 0 9px; font-size: 14.5px; color: #4E5966; text-decoration: none; min-height: 24px">전문가</a>
+    </nav>
+  </header>
+
+  <main style="flex: 1; padding: 4px 22px 0; display: flex; flex-direction: column">
+    <div style="display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 14px; padding: 14px 0; border-bottom: 1px solid #D5DBD8">
+      <span style="font-family: 'Noto Serif KR', serif; font-size: 13.5px; font-weight: 500; color: #4E5966; padding-top: 1px">집 구하기 전</span>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <a href="#" style="font-size: 15px; text-decoration: none">얼마짜리 집까지 구할 수 있을까요</a>
+        <a href="#" style="font-size: 15px; text-decoration: none">전세와 월세, 어느 쪽이 덜 듭니까</a>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 14px; padding: 14px 0; border-bottom: 1px solid #D5DBD8">
+      <span style="font-family: 'Noto Serif KR', serif; font-size: 13.5px; font-weight: 500; color: #4E5966; padding-top: 1px">계약 전</span>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <a href="#" style="font-size: 15px; text-decoration: none; font-weight: 500">이 전세, 들어가도 되겠습니까</a>
+        <a href="#" style="font-size: 15px; text-decoration: none">보증보험에 가입할 수 있습니까</a>
+        <a href="#" style="font-size: 15px; text-decoration: none">중개보수는 얼마가 맞습니까</a>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 14px; padding: 14px 0; border-bottom: 1px solid #D5DBD8">
+      <span style="font-family: 'Noto Serif KR', serif; font-size: 13.5px; font-weight: 500; color: #4E5966; padding-top: 1px">계약할 때</span>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <a href="#" style="font-size: 15px; text-decoration: none">보증금을 월세로 바꾸면 얼마입니까</a>
+        <a href="#" style="font-size: 15px; text-decoration: none">계약 후 챙길 날짜를 알려 주십시오</a>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 14px; padding: 14px 0; border-bottom: 1px solid #D5DBD8">
+      <span style="font-family: 'Noto Serif KR', serif; font-size: 13.5px; font-weight: 500; color: #4E5966; padding-top: 1px">살면서</span>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <a href="#" style="font-size: 15px; text-decoration: none">보증금을 올려 달라고 합니다</a>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 14px; padding: 14px 0">
+      <span style="font-family: 'Noto Serif KR', serif; font-size: 13.5px; font-weight: 500; color: #4E5966; padding-top: 1px">계약 끝</span>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <a href="#" style="font-size: 15px; text-decoration: none">보증금을 못 받을 것 같습니다</a>
+        <a href="#" style="font-size: 15px; text-decoration: none">임차권등기를 해야 합니까</a>
+      </div>
+    </div>
+  </main>
+
+  <footer style="padding: 12px 22px 22px; font-size: 12px; color: #4E5966; line-height: 1.6; border-top: 1px solid #C9D0CD; margin: 0 22px; padding-left: 0; padding-right: 0">계산 근거는 각 계산기 아래에 법령과 공식 기준으로 밝혀 둡니다.</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"seal":{"editor":"color","default":"#9E2B25","options":["#9E2B25","#1E2A36","#1F5A46"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { seal: this.props.seal ?? '#9E2B25' };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>계산기. 주거급여</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F3C68}a:hover{color:#14233A}
+</style>
+</helmet>
+<section aria-labelledby="cb-h" style="width: 100%; box-sizing: border-box; background: #F2F5F9; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 14px; font-family: 'IBM Plex Sans KR', sans-serif; color: #1D2A24">
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <h2 id="cb-h" style="margin: 0; font-size: 15px; font-weight: 600">주거급여 예상액</h2>
+    <span style="font-size: 13px; color: #3C4842; line-height: 1.55">소득인정액이 기준 중위소득 48% 이하면 월세를 지원받습니다.</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <label for="cb-reg" style="font-size: 13.5px; font-weight: 600">1. 사는 곳</label>
+    <select id="cb-reg" value="{{reg}}" onChange="{{onReg}}" style="font: inherit; font-size: 16px; height: 48px; box-sizing: border-box; padding: 0 12px; border: 1px solid #C5CDD8; border-radius: 8px; background: #FFFFFF; color: #1D2A24">
+      <option value="1">서울</option>
+      <option value="2">경기·인천</option>
+      <option value="3">광역시·세종·수도권 밖 특례시</option>
+      <option value="4">그 밖의 지역</option>
+    </select>
+  </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span id="cb-size" style="font-size: 13.5px; font-weight: 600">2. 가구원 수</span>
+    <div role="group" aria-labelledby="cb-size" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+      <sc-for list="{{sizes}}" as="p" hint-placeholder-count="6">
+        <button type="button" aria-pressed="{{p.pressed}}" onClick="{{p.pick}}" style="font: inherit; font-size: 14px; line-height: 1.4; min-height: 44px; padding: 8px; border-radius: 8px; border: 1px solid {{p.border}}; background: {{p.bg}}; color: #1D2A24; font-weight: {{p.weight}}">{{p.label}}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="cb-rent" style="font-size: 13.5px; font-weight: 600">3. 월세</label>
+      <div style="display: flex; align-items: center; background: #FFFFFF; border: 1px solid #C5CDD8; border-radius: 8px; padding: 0 12px; height: 48px">
+        <input id="cb-rent" inputmode="numeric" value="{{rentText}}" onChange="{{onRent}}" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 16px; text-align: right; background: transparent; color: #1D2A24">
+        <span style="font-size: 13px; color: #55605A; margin-left: 6px">만 원</span>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="cb-dep" style="font-size: 13.5px; font-weight: 600">4. 보증금</label>
+      <div style="display: flex; align-items: center; background: #FFFFFF; border: 1px solid #C5CDD8; border-radius: 8px; padding: 0 12px; height: 48px">
+        <input id="cb-dep" inputmode="numeric" value="{{depText}}" onChange="{{onDep}}" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 16px; text-align: right; background: transparent; color: #1D2A24">
+        <span style="font-size: 13px; color: #55605A; margin-left: 6px">만 원</span>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="cb-inc" style="font-size: 13.5px; font-weight: 600">5. 월 소득인정액</label>
+      <div style="display: flex; align-items: center; background: #FFFFFF; border: 1px solid #C5CDD8; border-radius: 8px; padding: 0 12px; height: 48px">
+        <input id="cb-inc" inputmode="numeric" value="{{incText}}" onChange="{{onInc}}" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 16px; text-align: right; background: transparent; color: #1D2A24">
+        <span style="font-size: 13px; color: #55605A; margin-left: 6px">만 원</span>
+      </div>
+    </div>
+    <span style="font-size: 12.5px; line-height: 1.5; color: #55605A">근로소득공제를 뺀 소득에 재산 환산액을 더한 금액입니다. 모르시면 복지로 모의계산으로 확인하십시오.</span>
+  </div>
+
+  <div aria-live="polite" style="background: #FFFFFF; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px; border: 1px solid #D9DEE6">
+    <span style="font-size: 13px; color: #55605A">{{resultLabel}}</span>
+    <span style="font-size: 28px; font-weight: 600; line-height: 1.3; color: {{resultColor}}">{{resultText}}</span>
+    <span style="font-size: 13.5px; line-height: 1.6">{{resultLine}}</span>
+    <span style="font-size: 13.5px; line-height: 1.6">{{capLine}}</span>
+  </div>
+
+  <div style="border-top: 1px solid #D9DEE6; display: flex; flex-direction: column">
+    <button type="button" aria-expanded="{{howExpanded}}" onClick="{{toggleHow}}" style="font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 10px 0 0; border: 0; background: transparent; color: #1D2A24; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left">
+      <sc-if value="{{howClosed}}" hint-placeholder-val="{{ true }}"><span>계산 방법 보기</span></sc-if>
+      <sc-if value="{{how}}" hint-placeholder-val="{{ false }}"><span>계산 방법 접기</span></sc-if>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink: 0; transform: rotate({{howDeg}}deg)"><path d="M4 6l4 4 4-4" stroke="#55605A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <sc-if value="{{how}}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top: 8px; background: #FFFFFF; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px">
+        <sc-for list="{{howRows}}" as="h" hint-placeholder-count="6">
+        <div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #3C4842">{{h.label}}</span><span style="text-align: right; font-weight: {{h.weight}}; color: {{h.color}}">{{h.value}}</span></div>
+        </sc-for>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">선정기준</span>
+        <span style="font-size: 13.5px; line-height: 1.6">소득과 재산을 합친 소득인정액이 기준 중위소득 48% 이하면 대상입니다. 부양의무자 기준은 없습니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">근거: 주거급여법 제5조, 국토교통부 고시 제2025-506호</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">받는 금액</span>
+        <span style="font-size: 13.5px; line-height: 1.6">지역·가구원 수별 기준임대료와 실제 임차료 가운데 적은 금액을 줍니다. 소득인정액이 생계급여 기준(중위소득 32%)을 넘으면 넘는 금액의 30%를 자기부담분으로 뺍니다. 계산한 금액이 1만 원보다 적거나 실제 임차료가 기준임대료의 5배를 넘으면 1만 원을 줍니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">근거: 주거급여법 제7조, 주거급여 실시에 관한 고시, 서울주거포털 주거급여 안내</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">실제 임차료</span>
+        <span style="font-size: 13.5px; line-height: 1.6">보증금은 연 4%로 월 임대료로 바꿔 월세에 더합니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">근거: 주거급여 실시에 관한 고시</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">소득인정액</span>
+        <span style="font-size: 13.5px; line-height: 1.6">실제 소득에서 근로소득공제 등을 뺀 소득평가액에 재산의 소득환산액을 더한 금액입니다. 정확한 값은 복지로 모의계산이나 주민센터에서 확인하십시오.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">근거: 국민기초생활 보장법 제6조의3</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">바뀔 수 있는 기준</span>
+        <span style="font-size: 13.5px; line-height: 1.6">2027년 1월부터는 선정기준이 1인 월 131만 3,300원으로, 서울 1인 기준임대료가 38만 1천 원으로 오를 예정입니다(고시안).</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">근거: 국토교통부 고시 제2026-455호(2027년 주거급여 선정기준 및 최저보장수준 제정고시안)</span>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+  <div style="border-top: 1px solid #D9DEE6; display: flex; flex-direction: column">
+    <button type="button" aria-expanded="{{whyExpanded}}" onClick="{{toggleWhy}}" style="font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 10px 0 0; border: 0; background: transparent; color: #1D2A24; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left">
+      <sc-if value="{{whyClosed}}" hint-placeholder-val="{{ true }}"><span>판단 근거 보기</span></sc-if>
+      <sc-if value="{{why}}" hint-placeholder-val="{{ false }}"><span>판단 근거 접기</span></sc-if>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink: 0; transform: rotate({{whyDeg}}deg)"><path d="M4 6l4 4 4-4" stroke="#55605A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <sc-if value="{{why}}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top: 8px; background: #FFFFFF; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 12px">
+        <p style="margin: 0; font-size: 12.5px; line-height: 1.6; color: #55605A">법 조문이 아니라 실제 사례와 통계에서 가져온 내용입니다.</p>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">서울 원룸 1인 가구라면</span>
+        <span style="font-size: 13.5px; line-height: 1.6">이용 예시 U01은 서울 원룸 평균 월세 71만 원에 사는 1인 가구를 가정해, 기준임대료 36만 9천 원까지만 나와 최대로 받아도 매달 34만 1천 원은 본인이 낸다고 계산했습니다. 소득이 생계급여 기준을 넘으면 자기부담분이 빠져 더 줄어든다고도 짚었습니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">출처: 더시사법률 2026.11.14 보도</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">처음 값</span>
+        <span style="font-size: 13.5px; line-height: 1.6">월세 71만 원·보증금 1천만 원은 2026년 9월 서울 원룸 평균의 기준입니다. 소득인정액 80만 원은 생계급여 기준 밑인 예시입니다.</span>
+        <span style="font-size: 12px; line-height: 1.5; color: #55605A">출처: 아이뉴스24 2026.10.22 보도(다방)</span>
+        </div>
+        <a href="https://www.tsisalaw.com/news/article.html?no=31051" target="_blank" rel="noopener" style="font-size: 13.5px; min-height: 44px; display: flex; align-items: center">이용 예시 U01 기사 보기</a>
+      </div>
+    </sc-if>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tone":{"editor":"color","default":"#5B3F7A"},"$preview":{"width":320,"height":2070}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var mode = String(props.mode ?? '');
+    this.state = { more: '', reg: '1', size: 1, rent: 71, dep: 1000, inc: 80 };
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var tone = this.props.tone ?? '#5B3F7A';
+    var mode = String(this.props.mode ?? '');
+    var num = function (e) { return parseInt(String(e.target.value).replace(/[^0-9]/g, ''), 10) || 0; };
+    var comma = function (v) { return Number(v).toLocaleString('ko-KR'); };
+    var fmt = function (v) {
+      v = Math.round(v);
+      if (v <= 0) return '0원';
+      var eok = Math.floor(v / 100000000), man = Math.floor((v % 100000000) / 10000), rest = v % 10000;
+      var out = (eok ? eok + '억 ' : '') + (man ? comma(man) + '만 ' : '');
+      return rest ? out + comma(rest) + '원' : out.trim() + ' 원';
+    };
+    var won = function (manwon) { return fmt(Math.round(manwon * 10000 / 100) * 100); };
+    var pick = function (opts, cur, key) {
+      return opts.map(function (o) {
+        var on = o[0] === cur;
+        return { label: o[1], pressed: on ? 'true' : 'false', bg: on ? '#E8EEF6' : '#FFFFFF', border: on ? tone : '#C5CDD8', weight: on ? '600' : '400',
+          pick: function () { var x = {}; x[key] = o[0]; self.setState(x); } };
+      });
+    };
+    var checks = function (items, key) {
+      return items.map(function (label, i) {
+        var on = !!s[key][i];
+        return { label: label, pressed: on ? 'true' : 'false', bg: on ? tone : '#FFFFFF', border: on ? tone : '#8D97A6',
+          pick: function () { var arr = s[key].slice(); arr[i] = !on; var x = {}; x[key] = arr; self.setState(x); } };
+      });
+    };
+    var row = function (label, value, bold) { return { label: label, value: value, weight: bold ? '600' : '400', color: '#1D2A24' }; };
+    var M26 = { 1: 2564238, 2: 4199292, 3: 5359036, 4: 6494738, 5: 7556719, 6: 8555952 };
+    var S48 = { 1: 1230834, 2: 2015660, 3: 2572337, 4: 3117474, 5: 3627225, 6: 4106857 };
+    var RENT = { '1': [369000, 414000, 492000, 571000, 591000, 699000], '2': [300000, 335000, 401000, 463000, 479000, 568000],
+                 '3': [247000, 275000, 327000, 381000, 394000, 463000], '4': [212000, 238000, 283000, 329000, 340000, 402000] };
+    var n = s.size;
+    var inc = s.inc * 10000;
+    var s32 = Math.round(M26[n] * 0.32);
+    var actual = s.rent * 10000 + s.dep * 10000 * 0.04 / 12;
+    var base = RENT[s.reg][n - 1];
+    var cap = Math.min(base, actual);
+    var self30 = inc > s32 ? (inc - s32) * 0.3 : 0;
+    var pay = Math.max(0, Math.floor(cap - self30));
+    var ok = inc <= S48[n];
+    var floor = ok && actual > 0 && (pay < 10000 || actual > base * 5);
+    if (floor) pay = 10000;
+    var text, line, capLine, color = tone;
+    if (!ok) { text = '대상이 아닙니다'; line = n + '인 가구 선정기준 ' + fmt(S48[n]) + '을 넘습니다.'; capLine = ''; color = '#9E2B25'; }
+    else if (actual <= 0) { text = '월세를 넣어 주십시오'; line = '임대차계약서가 없거나 실제 임차료가 0원이면 지급하지 않습니다.'; capLine = ''; color = '#8A5300'; }
+    else {
+      text = '월 약 ' + fmt(pay);
+      line = floor ? (actual > base * 5 ? '실제 임차료가 기준임대료의 5배를 넘어 최저 금액 1만 원을 받습니다.' : '계산한 금액이 1만 원보다 적어 최저 금액 1만 원을 받습니다.') :
+             '기준임대료 ' + fmt(base) + '과 실제 임차료 ' + fmt(actual) + ' 가운데 적은 금액' + (self30 > 0 ? '에서 자기부담분 ' + fmt(self30) + '을 뺐습니다.' : '을 그대로 받습니다.');
+      var cash = s.rent * 10000 - pay;
+      capLine = cash > 0 ? '매달 월세 중 ' + fmt(cash) + '은 직접 내셔야 합니다.' : '';
+    }
+    var howRows = [row(n + '인 선정기준(중위 48%)', fmt(S48[n])), row('생계급여 기준(중위 32%)', fmt(s32)), row('실제 임차료', fmt(actual)),
+                   row('기준임대료', fmt(base)), row('자기부담분', fmt(self30)), row('예상 지원액', fmt(ok ? pay : 0), true)];
+    return {
+      how: s.more === 'how', howClosed: s.more !== 'how', howExpanded: s.more === 'how' ? 'true' : 'false', howDeg: s.more === 'how' ? 180 : 0,
+      toggleHow: function () { self.setState({ more: s.more === 'how' ? '' : 'how' }); },
+      why: s.more === 'why', whyClosed: s.more !== 'why', whyExpanded: s.more === 'why' ? 'true' : 'false', whyDeg: s.more === 'why' ? 180 : 0,
+      toggleWhy: function () { self.setState({ more: s.more === 'why' ? '' : 'why' }); },
+      tone: tone,
+      reg: s.reg, sizes: pick([[1, '1인'], [2, '2인'], [3, '3인'], [4, '4인'], [5, '5인'], [6, '6인']], s.size, 'size'),
+      rentText: comma(s.rent), depText: comma(s.dep), incText: comma(s.inc), howRows: howRows,
+      resultLabel: '주거급여(임차급여) 예상액, 2026년 기준', resultText: text, resultLine: line, capLine: capLine, resultColor: color,
+      onReg: function (e) { self.setState({ reg: e.target.value }); },
+      onRent: function (e) { self.setState({ rent: num(e) }); },
+      onDep: function (e) { self.setState({ dep: num(e) }); },
+      onInc: function (e) { self.setState({ inc: num(e) }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

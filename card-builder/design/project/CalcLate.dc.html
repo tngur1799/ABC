@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>계산기. 보증금 지연이자</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<section aria-labelledby="cl-h" style="width: 100%; box-sizing: border-box; background: #F2F5F9; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 14px; font-family: 'IBM Plex Sans KR', sans-serif; color: #1D2A24">
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <h2 id="cl-h" style="margin: 0; font-size: 15px; font-weight: 600">늦게 받은 보증금의 지연이자</h2>
+    <span style="font-size: 13px; color: #3C4842; line-height: 1.55">못 받은 금액과 날짜를 넣으면 청구할 수 있는 이자를 셉니다.</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="cl-amt" style="font-size: 13.5px; font-weight: 600">1. 제때 못 받은 보증금</label>
+      <div style="display: flex; align-items: center; background: #FFFFFF; border: 1px solid #C5CDD8; border-radius: 8px; padding: 0 12px; height: 48px">
+        <input id="cl-amt" inputmode="numeric" value="{{amtText}}" onChange="{{onAmt}}" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 16px; text-align: right; background: transparent; color: #1D2A24">
+        <span style="font-size: 13px; color: #55605A; margin-left: 6px">만 원</span>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="cl-due" style="font-size: 13.5px; font-weight: 600">2. 돌려받기로 한 날(계약이 끝난 날)</label>
+      <input id="cl-due" type="date" value="{{dueVal}}" onChange="{{onDue}}" style="font: inherit; font-size: 16px; height: 48px; box-sizing: border-box; padding: 0 12px; border: 1px solid #C5CDD8; border-radius: 8px; background: #FFFFFF; color: #1D2A24">
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="cl-paid" style="font-size: 13.5px; font-weight: 600">3. 실제로 받은 날(아직이면 오늘)</label>
+      <input id="cl-paid" type="date" value="{{paidVal}}" onChange="{{onPaid}}" style="font: inherit; font-size: 16px; height: 48px; box-sizing: border-box; padding: 0 12px; border: 1px solid #C5CDD8; border-radius: 8px; background: #FFFFFF; color: #1D2A24">
+    </div>
+    <button type="button" aria-pressed="{{suedPressed}}" onClick="{{toggleSued}}" style="text-align: left; font: inherit; font-size: 14px; min-height: 48px; padding: 10px 12px; border-radius: 8px; border: 1px solid #C5CDD8; background: #FFFFFF; color: #1D2A24; display: flex; align-items: center; gap: 10px">
+      <span style="width: 20px; height: 20px; border-radius: 4px; border: 1.6px solid {{suedBorder}}; background: {{suedBg}}; flex-shrink: 0; box-sizing: border-box"></span>
+      소송을 냈고 소장이 집주인에게 전달됐습니다
+    </button>
+    <sc-if value="{{sued}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <label for="cl-served" style="font-size: 13.5px; font-weight: 600">소장이 전달된 날</label>
+        <input id="cl-served" type="date" value="{{servedVal}}" onChange="{{onServed}}" style="font: inherit; font-size: 16px; height: 48px; box-sizing: border-box; padding: 0 12px; border: 1px solid #C5CDD8; border-radius: 8px; background: #FFFFFF; color: #1D2A24">
+      </div>
+    </sc-if>
+  </div>
+
+  <div aria-live="polite" style="background: #FFFFFF; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; border: 1px solid #D9DEE6">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <span style="font-size: 13px; color: #55605A">청구할 수 있는 지연이자</span>
+      <span style="font-size: 28px; font-weight: 600; color: {{tone}}">약 {{totalText}}</span>
+      <span style="font-size: 13.5px; line-height: 1.6; color: #3C4842">{{summaryText}}</span>
+    </div>
+  </div>
+
+  <div style="border-top: 1px solid #D9DEE6; display: flex; flex-direction: column">
+    <button type="button" aria-expanded="{{howExpanded}}" onClick="{{toggleHow}}" style="font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 10px 0 0; border: 0; background: transparent; color: #1D2A24; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left">
+      <sc-if value="{{howClosed}}" hint-placeholder-val="{{ true }}"><span>계산 방법 보기</span></sc-if>
+      <sc-if value="{{how}}" hint-placeholder-val="{{ false }}"><span>계산 방법 접기</span></sc-if>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink: 0; transform: rotate({{howDeg}}deg)"><path d="M4 6l4 4 4-4" stroke="#55605A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <sc-if value="{{how}}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top: 8px; background: #FFFFFF; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px">
+        <div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #3C4842">늦어진 날</span><span>{{daysText}}</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #3C4842">연 5%로 센 기간</span><span>{{part5Text}}</span></div>
+        <sc-if value="{{sued}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #3C4842">연 12%로 센 기간</span><span>{{part12Text}}</span></div>
+        </sc-if>
+        </div>
+        <p style="margin: 0; font-size: 12.5px; line-height: 1.6; color: #55605A">계산식: 금액 × 연 이율 × 늦어진 날 ÷ 365. 약정이 없으면 민법의 연 5%, 소장이 전달된 다음 날부터는 연 12%입니다.</p>
+
+        <p style="margin: 0; font-size: 12.5px; line-height: 1.6; color: #55605A">보증금 반환과 집 비우기는 동시에 하는 것이라(민법 제536조), 그날 집을 비워 주었거나 비워 줄 준비가 됐다고 알렸어야 이자가 붙습니다. 더 늦게 알렸다면 알린 날을 2번에 넣으십시오.</p>
+      </div>
+    </sc-if>
+  </div>
+  <div style="border-top: 1px solid #D9DEE6; display: flex; flex-direction: column">
+    <button type="button" aria-expanded="{{whyExpanded}}" onClick="{{toggleWhy}}" style="font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 10px 0 0; border: 0; background: transparent; color: #1D2A24; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left">
+      <sc-if value="{{whyClosed}}" hint-placeholder-val="{{ true }}"><span>판단 근거 보기</span></sc-if>
+      <sc-if value="{{why}}" hint-placeholder-val="{{ false }}"><span>판단 근거 접기</span></sc-if>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink: 0; transform: rotate({{whyDeg}}deg)"><path d="M4 6l4 4 4-4" stroke="#55605A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <sc-if value="{{why}}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top: 8px; background: #FFFFFF; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 12px">
+        <p style="margin: 0; font-size: 12.5px; line-height: 1.6; color: #55605A">법 조문이 아니라 실제 사례와 판례에서 가져온 내용입니다.</p>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">기본값</span>
+          <span style="font-size: 13.5px; line-height: 1.6">조정사례 R05에서 보증금 3억 7천만 원 반환을 3개월 늦추되, 그 전에 집이 팔리면 7천만 원을 먼저 주고 나머지는 연 5% 이자를 붙여 주기로 합의했습니다. 기본값은 3억 7천만 원 전부가 3개월 늦어진 경우로 셌습니다.</span>
+          <span style="font-size: 12px; line-height: 1.5; color: #55605A">출처: 한국부동산원 2025 임대차분쟁 조정사례집 38쪽</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 12.5px; font-weight: 600; color: {{tone}}">이율을 따로 정한 예</span>
+          <span style="font-size: 13.5px; line-height: 1.6">조정사례 K11은 보증금을 늦게 돌려주면 연 12% 지연손해금을 붙이기로 정했습니다. 이렇게 따로 정한 이율이 있으면 이 계산기의 연 5% 대신 그 이율이 적용됩니다.</span>
+          <span style="font-size: 12px; line-height: 1.5; color: #55605A">출처: 대한법률구조공단 2025 임대차분쟁 조정사례집 60쪽</span>
+        </div>
+        <a href="https://www.reb.or.kr/reb/cm/cntnts/cntntsView.do?mi=10257&amp;cntntsId=1482" target="_blank" rel="noopener" style="font-size: 13.5px; min-height: 44px; display: flex; align-items: center">한국부동산원 사례집 원문 보기</a>
+        <a href="https://www.hldcc.or.kr/" target="_blank" rel="noopener" style="font-size: 13.5px; min-height: 44px; display: flex; align-items: center">대한법률구조공단 조정사례 보기</a>
+      </div>
+    </sc-if>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tone":{"editor":"color","default":"#1F3C68"},"$preview":{"width":320,"height":1410}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { more: '', amt: 37000, due: '2026-08-31', paid: '2026-11-30', sued: false, served: '2026-10-15' };
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var tone = this.props.tone ?? '#1F3C68';
+    var num = function (e) { return parseInt(String(e.target.value).replace(/[^0-9]/g, ''), 10) || 0; };
+    var comma = function (v) { return Number(v).toLocaleString('ko-KR'); };
+    var won = function (manwon) {
+      var v = Math.round(manwon * 10000 / 1000) * 1000;
+      if (v <= 0) return '0원';
+      var eok = Math.floor(v / 100000000);
+      var man = Math.floor((v % 100000000) / 10000);
+      var rest = v % 10000;
+      var out = '';
+      if (eok) out += eok + '억 ';
+      if (man) out += comma(man) + '만 ';
+      if (rest) return out + comma(rest) + '원';
+      return out.trim() + ' 원';
+    };
+    var parse = function (v) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v || ''));
+      return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : null;
+    };
+    var DAY = 86400000;
+    var due = parse(s.due), paid = parse(s.paid), served = parse(s.served);
+    var days = (due !== null && paid !== null) ? Math.max(0, Math.round((paid - due) / DAY)) : 0;
+    var d5 = days, d12 = 0;
+    if (s.sued && served !== null && due !== null && paid !== null) {
+      d5 = Math.max(0, Math.min(days, Math.round((served - due) / DAY)));
+      d12 = Math.max(0, days - d5);
+    }
+    var i5 = s.amt * 0.05 * d5 / 365;
+    var i12 = s.amt * 0.12 * d12 / 365;
+    return {
+      how: s.more === 'how', howClosed: s.more !== 'how', howExpanded: s.more === 'how' ? 'true' : 'false', howDeg: s.more === 'how' ? 180 : 0,
+      toggleHow: function () { self.setState({ more: s.more === 'how' ? '' : 'how' }); },
+      why: s.more === 'why', whyClosed: s.more !== 'why', whyExpanded: s.more === 'why' ? 'true' : 'false', whyDeg: s.more === 'why' ? 180 : 0,
+      toggleWhy: function () { self.setState({ more: s.more === 'why' ? '' : 'why' }); },
+      tone: tone, sued: s.sued,
+      amtText: comma(s.amt), dueVal: s.due, paidVal: s.paid, servedVal: s.served,
+      totalText: won(i5 + i12), daysText: comma(days) + '일',
+      summaryText: comma(days) + '일 늦어졌습니다. ' + (d12 > 0 ? '연 5%로 ' + comma(d5) + '일, 연 12%로 ' + comma(d12) + '일을 셌습니다.' : '연 5%로 셌습니다.'),
+      part5Text: comma(d5) + '일, ' + won(i5), part12Text: comma(d12) + '일, ' + won(i12),
+      suedPressed: s.sued ? 'true' : 'false', suedBg: s.sued ? tone : '#FFFFFF', suedBorder: s.sued ? tone : '#8D97A6',
+      toggleSued: function () { self.setState({ sued: !s.sued }); },
+      onAmt: function (e) { self.setState({ amt: num(e) }); },
+      onDue: function (e) { self.setState({ due: e.target.value }); },
+      onPaid: function (e) { self.setState({ paid: e.target.value }); },
+      onServed: function (e) { self.setState({ served: e.target.value }); }
+    };
+  }
+}
+</script>
+</body>
+</html>
